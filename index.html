@@ -7,7 +7,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BEAT Player">
 <meta name="theme-color" content="#d42b24">
-<link rel="apple-touch-icon" href="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true">
+<link rel="icon" type="image/png" href="https://i.ibb.co/yc1tRcrT/dance.png">
+<link rel="shortcut icon" type="image/png" href="https://i.ibb.co/yc1tRcrT/dance.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/yc1tRcrT/dance.png">
+<link rel="apple-touch-icon" href="https://i.ibb.co/yc1tRcrT/dance.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1015,6 +1018,8 @@
   @media (max-width: 1020px) {
     :root {
       --dial-radius: 152px;
+      --safe-top: max(22px, env(safe-area-inset-top, 22px));
+      --safe-bottom: max(14px, env(safe-area-inset-bottom, 14px));
     }
     body {
       background-image:
@@ -1030,7 +1035,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(var(--dial-radius) * 2 + 110px);
-      height: calc(var(--dial-radius) + 68px);
+      height: calc(var(--dial-radius) + 68px + var(--safe-top));
       z-index: 35;
       transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1039,7 +1044,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(var(--dial-radius) * 2);
-      height: var(--dial-radius);
+      height: calc(var(--dial-radius) + var(--safe-top));
       background:
         radial-gradient(circle at 50% 28%, rgba(255, 112, 64, 0.42) 0%, rgba(235, 58, 38, 0.16) 46%, transparent 74%),
         radial-gradient(circle at 22% 84%, rgba(168, 22, 28, 0.42) 0%, transparent 52%),
@@ -1067,7 +1072,7 @@
       height: 152%;
     }
     .hub-brand-stack {
-      top: calc(8px + env(safe-area-inset-top, 0px));
+      top: calc(10px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%);
       align-items: center;
@@ -1112,11 +1117,11 @@
     .orbital-corner.is-retracted {
       --dial-radius: 76px;
       width: 210px;
-      height: 58px;
+      height: calc(58px + var(--safe-top));
     }
     .orbital-corner.is-retracted .orbital-hub {
       width: 176px;
-      height: 46px;
+      height: calc(46px + var(--safe-top));
       border-radius: 0 0 26px 26px;
     }
     .orbital-corner.is-retracted .hub-brand-stack,
@@ -1130,7 +1135,7 @@
     .mobile-dial-toggle {
       display: none;
       position: absolute;
-      top: 6px;
+      top: calc(6px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%);
       z-index: 15;
@@ -1155,7 +1160,7 @@
     }
     .shell,
     body.dial-open .shell {
-      padding: calc(232px + env(safe-area-inset-top, 0px)) 20px calc(108px + env(safe-area-inset-bottom, 0px));
+      padding: calc(246px + var(--safe-top)) 20px calc(108px + var(--safe-bottom));
       align-items: center;
       justify-content: flex-start;
     }
@@ -1172,7 +1177,7 @@
     }
     .playerbar {
       left: 50%;
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      bottom: var(--safe-bottom);
       width: min(640px, calc(100vw - 32px));
       transform: translateX(-50%);
     }
@@ -1181,10 +1186,12 @@
   @media (max-width: 560px) {
     :root {
       --dial-radius: 144px;
+      --safe-top: max(22px, env(safe-area-inset-top, 22px));
+      --safe-bottom: max(12px, env(safe-area-inset-bottom, 12px));
     }
     .orbital-corner {
       width: calc(var(--dial-radius) * 2 + 114px);
-      height: calc(var(--dial-radius) + 72px + env(safe-area-inset-top, 0px));
+      height: calc(var(--dial-radius) + 72px + var(--safe-top));
     }
     .orb-node {
       width: 68px;
@@ -1194,7 +1201,7 @@
     }
     .shell,
     body.dial-open .shell {
-      padding: calc(218px + env(safe-area-inset-top, 0px)) 14px calc(104px + env(safe-area-inset-bottom, 0px));
+      padding: calc(232px + var(--safe-top)) 14px calc(104px + var(--safe-bottom));
     }
     .feature-inner {
       padding: 16px;
@@ -1224,14 +1231,14 @@
     .playerbar {
       left: 12px;
       right: 12px;
-      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      bottom: var(--safe-bottom);
       padding: 8px 14px 8px 10px;
       width: auto;
       transform: none;
     }
     .mc-popup-backdrop {
       right: 12px;
-      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(66px + var(--safe-bottom));
       width: min(280px, calc(100vw - 24px));
     }
     .playerbar-inner {
@@ -1253,7 +1260,7 @@
 <!-- iPhone / Mobile Get App Banner -->
 <div class="ios-install-banner" id="ios-install-banner" role="region" aria-label="Install BEAT Player App">
   <div class="ios-install-left">
-    <img class="ios-install-icon" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt="BEAT Player icon">
+    <img class="ios-install-icon" src="https://i.ibb.co/yc1tRcrT/dance.png" alt="BEAT Player icon">
     <div class="ios-install-copy">
       <b>BEAT Player App</b>
       <small id="ios-install-subtitle">Add to your iPhone Home Screen</small>
@@ -1396,6 +1403,7 @@
 
   const LIVE_URL = "https://stream.rcs.revma.com/2h8r7b5mqtpwv";
   const ART = "https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true";
+  const APP_ICON = "https://i.ibb.co/yc1tRcrT/dance.png";
 
   // API Feeds from Code 1 + Code 2
   const API_FEEDS = [
@@ -1984,13 +1992,34 @@
     // Automatically close the Mixcloud corner popup quickly once playback is confirmed active!
     if (mode === "mix" && isNowPlaying && !isNowBuffering) {
       $("mc-popup-status-badge").textContent = "On Air";
-      hideMixcloudPopup(250);
+      if (!isStandaloneMode() && !isIOSDevice()) {
+        hideMixcloudPopup(250);
+      }
     }
 
     // Automatically hide the mobile selector disk when playing so the player stage takes focus
-    if (isNowPlaying && !isNowBuffering && isMobileViewport()) {
-      setMobileDialExpanded(false);
-    }
+  function showMixcloudPopup(showName = "BEAT Station", statusLabel = "Tuning In", hintText = "Starting stream…") {
+    if (popupDismissedManually) return;
+    clearTimeout(popupAutoHideTimer);
+    const backdrop = $("mc-popup-backdrop");
+    if (!backdrop) return;
+    $("mc-popup-title").textContent = showName;
+    $("mc-popup-status-badge").textContent = statusLabel;
+    const hintEl = $("mc-popup-hint");
+    if (hintEl) hintEl.textContent = hintText;
+    backdrop.classList.add("is-visible");
+    backdrop.setAttribute("aria-hidden", "false");
+  }
+
+  function hideMixcloudPopup(delayMs = 250) {
+    clearTimeout(popupAutoHideTimer);
+    popupAutoHideTimer = setTimeout(() => {
+      const backdrop = $("mc-popup-backdrop");
+      if (!backdrop) return;
+      backdrop.classList.remove("is-visible");
+      backdrop.setAttribute("aria-hidden", "true");
+    }, delayMs);
+  }
 
     renderStreamsList();
     return;
@@ -2046,9 +2075,14 @@
     // Origin of the semi-circle inside .orbital-corner:
     // Wide Desktop: (0, corner.offsetHeight / 2) with radius = hub.offsetWidth
     // Top Dome (split screen / mobile): (corner.offsetWidth / 2, 0) with radius = hub.offsetHeight
-    const radius = domeMode ? (hub.offsetHeight || 138) : (hub.offsetWidth || 360);
+    const safeTopPx = domeMode
+      ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-top")) || 0
+      : 0;
+    const radius = domeMode
+      ? Math.max(80, (hub.offsetHeight || 152) - safeTopPx)
+      : (hub.offsetWidth || 360);
     const originX = domeMode ? (corner.offsetWidth / 2) : 0;
-    const originY = domeMode ? 0 : (corner.offsetHeight / 2);
+    const originY = domeMode ? safeTopPx : (corner.offsetHeight / 2);
 
     const total = dialStations.length;
     const cycleSpan = total * STEP_ANGLE_DEG;
@@ -2354,7 +2388,9 @@
       showMixcloudPopup(
         show.name,
         "Tuning In",
-        isIOSDevice() ? "Starting live stream — tap widget play if blocked" : "Starting live stream…"
+        (isIOSDevice() || isStandaloneMode())
+          ? "Tap ▶ inside the player below to start audio"
+          : "Starting live stream…"
       );
     }
 
@@ -2461,9 +2497,10 @@
         theme_color: "#d42b24",
         icons: [
           {
-            src: ART,
-            sizes: "600x600",
-            type: "image/png"
+            src: APP_ICON,
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
           }
         ]
       };

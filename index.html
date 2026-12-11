@@ -600,6 +600,48 @@
     display: block;
   }
 
+  /* Full-Screen iPhone Play Overlay (Clears as soon as playback begins) */
+  @media (max-width: 1020px) {
+    .mc-popup-backdrop.is-iphone-fullscreen {
+      inset: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100dvh;
+      padding: max(24px, env(safe-area-inset-top, 24px)) 20px max(24px, env(safe-area-inset-bottom, 24px));
+      background: rgba(8, 8, 12, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: none;
+    }
+    .mc-popup-backdrop.is-iphone-fullscreen.is-visible {
+      transform: none;
+    }
+    .mc-popup-backdrop.is-iphone-fullscreen .mc-popup-card {
+      width: min(360px, 100%);
+      padding: 22px 18px;
+      border-radius: 24px;
+      gap: 14px;
+      background: linear-gradient(165deg, rgba(28, 28, 35, 0.98), rgba(14, 14, 18, 0.99));
+    }
+    .mc-popup-backdrop.is-iphone-fullscreen .mc-iframe-shell {
+      width: 112px;
+      height: 60px;
+      border-radius: 14px;
+    }
+    .mc-popup-backdrop.is-iphone-fullscreen .mc-iphone-note {
+      display: block;
+      max-width: 260px;
+      margin-top: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #ffffff;
+    }
+  }
+
   /* Consolidated Floating Dock Player Bar (Single Volume Control) */
   .playerbar {
     position: fixed;
@@ -1659,10 +1701,16 @@
     resolveDurationAndSeek(6);
   }
 
+  function isIphoneFullscreenMode() {
+    return (isIOSDevice() || isStandaloneMode()) && window.matchMedia("(max-width: 1020px)").matches;
+  }
+
   function showMixcloudPopup(showName = "BEAT Station", statusLabel = "Tuning In", hintText = "Starting stream…", isLiveAudio = false) {
     if (popupDismissedManually) return;
     const backdrop = $("mc-popup-backdrop");
     if (!backdrop) return;
+    const useIphoneFullscreen = isIphoneFullscreenMode();
+    backdrop.classList.toggle("is-iphone-fullscreen", useIphoneFullscreen);
     backdrop.classList.toggle("show-iphone-guide", isIOSDevice());
     backdrop.classList.add("is-visible");
     backdrop.setAttribute("aria-hidden", "false");
@@ -1687,6 +1735,7 @@
       const backdrop = $("mc-popup-backdrop");
       if (!backdrop) return;
       backdrop.classList.remove("is-visible");
+      backdrop.classList.remove("is-iphone-fullscreen");
       backdrop.classList.remove("show-iphone-guide");
       backdrop.setAttribute("aria-hidden", "true");
     }, delayMs);
@@ -1700,9 +1749,11 @@
 
     popupAutoHideScheduled = true;
 
-    const dismissDelay = (isIOSDevice() || isStandaloneMode())
-      ? IOS_POPUP_DISMISS_AFTER_PLAY_MS
-      : DESKTOP_POPUP_DISMISS_AFTER_PLAY_MS;
+    const dismissDelay = backdrop.classList.contains("is-iphone-fullscreen")
+      ? 0
+      : ((isIOSDevice() || isStandaloneMode())
+          ? IOS_POPUP_DISMISS_AFTER_PLAY_MS
+          : DESKTOP_POPUP_DISMISS_AFTER_PLAY_MS);
     hideMixcloudPopup(dismissDelay);
   }
 
@@ -1715,7 +1766,9 @@
     if (!playing || buffering) {
       setPlaybackVisuals(true, false, "Live Radio • Playing now");
     }
-    const requiredFrames = (isIOSDevice() || isStandaloneMode()) ? 2 : 1;
+    const requiredFrames = isIphoneFullscreenMode()
+      ? 1
+      : ((isIOSDevice() || isStandaloneMode()) ? 2 : 1);
     if (confirmedAudioFrames >= requiredFrames) {
       schedulePopupDismissAfterConfirmedAudio();
     }
@@ -1812,7 +1865,10 @@
             if (token !== mixcloudLoadToken || mode !== "mix") return;
             clearIphonePopupGuide();
             setPlaybackVisuals(true, false, "Live Radio • Playing now");
-            if (!isIOSDevice() && !isStandaloneMode()) {
+            if (isIphoneFullscreenMode()) {
+              confirmedAudioFrames = Math.max(confirmedAudioFrames, 1);
+              schedulePopupDismissAfterConfirmedAudio();
+            } else if (!isIOSDevice() && !isStandaloneMode()) {
               schedulePopupDismissAfterConfirmedAudio();
             }
           });
@@ -1902,7 +1958,10 @@
       } else if (evtName.includes("play") && !evtName.includes("pause")) {
         clearIphonePopupGuide();
         setPlaybackVisuals(true, false, "Live Radio • Playing now");
-        if (!isIOSDevice() && !isStandaloneMode()) {
+        if (isIphoneFullscreenMode()) {
+          confirmedAudioFrames = Math.max(confirmedAudioFrames, 1);
+          schedulePopupDismissAfterConfirmedAudio();
+        } else if (!isIOSDevice() && !isStandaloneMode()) {
           schedulePopupDismissAfterConfirmedAudio();
         }
       } else if (evtName.includes("pause")) {

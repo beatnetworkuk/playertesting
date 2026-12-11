@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BEAT Player">
+<meta name="theme-color" content="#d42b24">
+<link rel="apple-touch-icon" href="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -92,14 +97,17 @@
     width: var(--dial-radius);
     height: calc(var(--dial-radius) * 2);
     background:
-      radial-gradient(circle at 22% 50%, rgba(229, 90, 50, 0.24) 0%, transparent 58%),
-      linear-gradient(155deg, #cf4f2b 0%, #c84b28 56%, #9b371c 100%);
+      radial-gradient(circle at 28% 50%, rgba(255, 112, 64, 0.42) 0%, rgba(235, 58, 38, 0.16) 44%, transparent 72%),
+      radial-gradient(circle at 86% 24%, rgba(255, 68, 56, 0.28) 0%, transparent 48%),
+      radial-gradient(circle at 84% 78%, rgba(168, 22, 28, 0.45) 0%, transparent 52%),
+      linear-gradient(148deg, #ef442f 0%, #d42b24 44%, #9c181a 82%, #680d12 100%);
     border-radius: 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2) 0;
-    border-right: 2px solid rgba(255, 210, 194, 0.22);
+    border-right: 2px solid rgba(255, 168, 148, 0.42);
     box-shadow:
-      18px 0 54px rgba(200, 75, 40, 0.26),
-      inset -4px 0 22px rgba(32, 10, 5, 0.34),
-      inset 0 1px 0 rgba(255, 224, 214, 0.26);
+      22px 0 64px rgba(224, 42, 34, 0.34),
+      0 0 28px rgba(255, 64, 48, 0.16),
+      inset -6px 0 26px rgba(28, 4, 8, 0.48),
+      inset 0 1px 0 rgba(255, 204, 192, 0.36);
     pointer-events: auto;
     cursor: grab;
     overflow: hidden;
@@ -802,6 +810,175 @@
     display: none;
   }
 
+  /* iPhone / Mobile Home Screen Install Banner & Sheet */
+  .ios-install-banner {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-140%);
+    z-index: 65;
+    width: min(560px, calc(100vw - 24px));
+    background: rgba(20, 20, 26, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 168, 148, 0.34);
+    border-radius: 18px;
+    padding: 10px 12px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+  .ios-install-banner.is-visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ios-install-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ios-install-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border-bright);
+    flex-shrink: 0;
+  }
+  .ios-install-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .ios-install-copy b {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .ios-install-copy small {
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ios-install-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .ios-install-btn {
+    background: linear-gradient(135deg, #ef442f 0%, #c84b28 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 210, 196, 0.28);
+    border-radius: 999px;
+    padding: 7px 12px;
+    min-height: 34px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .ios-install-dismiss {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+  }
+  .ios-guide-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(6, 6, 9, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+  .ios-guide-sheet.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .ios-guide-card {
+    width: min(460px, 100%);
+    background: #16161c;
+    border: 1px solid var(--border-bright);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ios-guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ios-guide-head h3 {
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+  .ios-guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+  .ios-guide-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .ios-step-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(239, 68, 47, 0.2);
+    border: 1px solid rgba(239, 68, 47, 0.55);
+    color: #ff9d80;
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .ios-guide-step b {
+    color: #ffffff;
+  }
+
   /* Tablet & Medium Desktop Breakpoint */
   @media (max-width: 1180px) {
     :root {
@@ -864,15 +1041,18 @@
       width: calc(var(--dial-radius) * 2);
       height: var(--dial-radius);
       background:
-        radial-gradient(circle at 50% 18%, rgba(229, 90, 50, 0.24) 0%, transparent 56%),
-        linear-gradient(180deg, #cf4f2b 0%, #c84b28 58%, #9b371c 100%);
+        radial-gradient(circle at 50% 28%, rgba(255, 112, 64, 0.42) 0%, rgba(235, 58, 38, 0.16) 46%, transparent 74%),
+        radial-gradient(circle at 22% 84%, rgba(168, 22, 28, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 78% 84%, rgba(255, 68, 56, 0.28) 0%, transparent 52%),
+        linear-gradient(178deg, #ef442f 0%, #d42b24 46%, #9c181a 84%, #680d12 100%);
       border-radius: 0 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2);
       border-right: 0;
-      border-bottom: 2px solid rgba(255, 210, 194, 0.24);
+      border-bottom: 2px solid rgba(255, 168, 148, 0.44);
       box-shadow:
-        0 18px 46px rgba(200, 75, 40, 0.28),
-        inset 0 -4px 18px rgba(32, 10, 5, 0.32),
-        inset 0 1px 0 rgba(255, 224, 214, 0.26);
+        0 20px 56px rgba(224, 42, 34, 0.36),
+        0 0 26px rgba(255, 64, 48, 0.16),
+        inset 0 -6px 22px rgba(28, 4, 8, 0.45),
+        inset 0 1px 0 rgba(255, 204, 192, 0.36);
     }
     .orbital-hub::before {
       top: -82%;
@@ -1070,6 +1250,45 @@
 </head>
 <body>
 
+<!-- iPhone / Mobile Get App Banner -->
+<div class="ios-install-banner" id="ios-install-banner" role="region" aria-label="Install BEAT Player App">
+  <div class="ios-install-left">
+    <img class="ios-install-icon" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt="BEAT Player icon">
+    <div class="ios-install-copy">
+      <b>BEAT Player App</b>
+      <small id="ios-install-subtitle">Add to your iPhone Home Screen</small>
+    </div>
+  </div>
+  <div class="ios-install-actions">
+    <button type="button" class="ios-install-btn" id="ios-install-open">Get App</button>
+    <button type="button" class="ios-install-dismiss" id="ios-install-dismiss" title="Dismiss" aria-label="Dismiss app prompt">✕</button>
+  </div>
+</div>
+
+<!-- iPhone Add to Home Screen Instructions Sheet -->
+<div class="ios-guide-sheet" id="ios-guide-sheet" role="dialog" aria-modal="true" aria-labelledby="ios-guide-title" aria-hidden="true">
+  <div class="ios-guide-card">
+    <div class="ios-guide-head">
+      <h3 id="ios-guide-title">Add to iPhone Home Screen</h3>
+      <button type="button" class="mc-popup-close" id="ios-guide-close" title="Close" aria-label="Close instructions">✕</button>
+    </div>
+    <div class="ios-guide-steps" id="ios-guide-steps">
+      <div class="ios-guide-step">
+        <span class="ios-step-badge">1</span>
+        <div>Tap the <b>Share</b> icon (box with up arrow) in Safari's toolbar.</div>
+      </div>
+      <div class="ios-guide-step">
+        <span class="ios-step-badge">2</span>
+        <div>Scroll down and tap <b>Add to Home Screen</b>.</div>
+      </div>
+      <div class="ios-guide-step">
+        <span class="ios-step-badge">3</span>
+        <div>Tap <b>Add</b> in the top-right corner to launch <b>BEAT Player</b> like an app.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Balanced Station Selector Hub -->
 <aside class="orbital-corner is-retracted" id="orbital-corner" aria-label="Station selector wheel">
   <div class="orbital-hub" id="orbital-hub">
@@ -1220,6 +1439,11 @@
   function isIOSDevice() {
     return /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function isStandaloneMode() {
+    return Boolean(window.navigator.standalone) ||
+      window.matchMedia("(display-mode: standalone)").matches;
   }
 
   // Orbital Dial State
@@ -1382,10 +1606,62 @@
     return elapsedSec % dur;
   }
 
+  function sendMixcloudIframeCommand(cmd, value) {
+    const iframe = $("mc-iframe-shell")?.querySelector("iframe");
+    if (!iframe || !iframe.contentWindow) return;
+    try {
+      const payload = typeof value === "undefined"
+        ? JSON.stringify({ command: cmd })
+        : JSON.stringify({ command: cmd, value });
+      iframe.contentWindow.postMessage(payload, "*");
+    } catch (_) {}
+  }
+
+  function seekWidgetToOffset(widget, seconds) {
+    const targetSec = Math.max(0, Number(seconds) || 0);
+    if (targetSec <= 0) return Promise.resolve(false);
+
+    return new Promise(resolve => {
+      let settled = false;
+      const done = ok => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(Boolean(ok));
+      };
+      const timer = setTimeout(() => {
+        sendMixcloudIframeCommand("seek", targetSec);
+        done(false);
+      }, 900);
+
+      try {
+        if (widget && typeof widget.seek === "function") {
+          const res = widget.seek(targetSec);
+          if (res && typeof res.then === "function") {
+            res.then(() => done(true), () => {
+              sendMixcloudIframeCommand("seek", targetSec);
+              done(false);
+            });
+            return;
+          }
+          sendMixcloudIframeCommand("seek", targetSec);
+          done(true);
+          return;
+        }
+      } catch (_) {}
+
+      sendMixcloudIframeCommand("seek", targetSec);
+      done(false);
+    });
+  }
+
   function handleContinuousLoopSeekAndPlay(widget, showKey, token) {
     if (!widget || token !== mixcloudLoadToken) return;
+    let didStart = false;
+
     const startPlay = () => {
-      if (token !== mixcloudLoadToken || !widget) return;
+      if (didStart || token !== mixcloudLoadToken || !widget) return;
+      didStart = true;
       try {
         if (typeof widget.setVolume === "function") {
           widget.setVolume(volume).catch(() => {});
@@ -1393,9 +1669,16 @@
       } catch (e) {}
       try {
         if (typeof widget.play === "function") {
-          widget.play().catch(() => {});
+          const playRes = widget.play();
+          if (playRes && typeof playRes.then === "function") {
+            playRes.catch(() => sendMixcloudIframeCommand("play"));
+          }
+        } else {
+          sendMixcloudIframeCommand("play");
         }
-      } catch (e) {}
+      } catch (e) {
+        sendMixcloudIframeCommand("play");
+      }
       if (isIOSDevice()) {
         setTimeout(() => {
           if (token !== mixcloudLoadToken || !widget) return;
@@ -1408,43 +1691,56 @@
       }
     };
 
-    const applySeekThenPlay = (dur) => {
-      const seekSec = getContinuousSeekSeconds(dur);
-      if (seekSec > 0 && typeof widget.seek === "function") {
-        let settled = false;
-        const finishOnce = () => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(seekGuard);
-          startPlay();
-        };
-        const seekGuard = setTimeout(finishOnce, 1200);
-        try {
-          const seekRes = widget.seek(seekSec);
-          if (seekRes && typeof seekRes.then === "function") {
-            seekRes.then(finishOnce, finishOnce);
-          } else {
-            finishOnce();
-          }
-        } catch (e) {
-          finishOnce();
+    const applySeekThenPlay = async dur => {
+      if (token !== mixcloudLoadToken) return;
+      const numericDur = Number(dur);
+      if (Number.isFinite(numericDur) && numericDur > 0) {
+        const seekSec = getContinuousSeekSeconds(numericDur);
+        if (seekSec > 0) {
+          await seekWidgetToOffset(widget, seekSec);
+          // Re-verify position once after a short moment in case widget jumped back to 0 on play
+          setTimeout(async () => {
+            if (token !== mixcloudLoadToken || !widget || typeof widget.getPosition !== "function") return;
+            try {
+              const curPos = Number(await widget.getPosition());
+              const expectedSec = getContinuousSeekSeconds(numericDur);
+              if (Number.isFinite(curPos) && curPos < Math.min(3, expectedSec * 0.5) && expectedSec > 5) {
+                await seekWidgetToOffset(widget, expectedSec);
+              }
+            } catch (_) {}
+          }, 650);
         }
+      }
+      startPlay();
+    };
+
+    const resolveDurationAndSeek = (attemptsLeft = 6) => {
+      if (token !== mixcloudLoadToken) return;
+      if (widget && typeof widget.getDuration === "function") {
+        widget.getDuration().then(dur => {
+          if (token !== mixcloudLoadToken) return;
+          const numericDur = Number(dur);
+          if (Number.isFinite(numericDur) && numericDur > 0) {
+            applySeekThenPlay(numericDur);
+          } else if (attemptsLeft > 0) {
+            setTimeout(() => resolveDurationAndSeek(attemptsLeft - 1), 350);
+          } else {
+            startPlay();
+          }
+        }, () => {
+          if (token !== mixcloudLoadToken) return;
+          if (attemptsLeft > 0) {
+            setTimeout(() => resolveDurationAndSeek(attemptsLeft - 1), 350);
+          } else {
+            startPlay();
+          }
+        });
       } else {
         startPlay();
       }
     };
 
-    if (typeof widget.getDuration === "function") {
-      widget.getDuration().then(dur => {
-        if (token !== mixcloudLoadToken) return;
-        applySeekThenPlay(dur);
-      }, () => {
-        if (token !== mixcloudLoadToken) return;
-        startPlay();
-      });
-    } else {
-      startPlay();
-    }
+    resolveDurationAndSeek(6);
   }
 
   function checkMixcloudPlayingState() {
@@ -1486,19 +1782,31 @@
       try {
         const widget = window.Mixcloud.PlayerWidget(iframe);
         mixcloudWidget = widget;
+        let triggeredInitialSeek = false;
+        const triggerSeekOnce = () => {
+          if (triggeredInitialSeek || !autoplay || token !== mixcloudLoadToken) return;
+          triggeredInitialSeek = true;
+          mixcloudReady = true;
+          setTimeout(() => {
+            if (token === mixcloudLoadToken) {
+              handleContinuousLoopSeekAndPlay(widget, cleanKey, token);
+            }
+          }, STATION_START_DELAY_MS);
+        };
+
         if (widget && widget.events && typeof widget.events.ready?.on === "function") {
           widget.events.ready.on(() => {
             if (token !== mixcloudLoadToken) return;
             mixcloudReady = true;
-            if (autoplay) {
-              setTimeout(() => {
-                if (token === mixcloudLoadToken) {
-                  handleContinuousLoopSeekAndPlay(widget, cleanKey, token);
-                }
-              }, STATION_START_DELAY_MS);
-            }
+            triggerSeekOnce();
           });
         }
+        // Fallback timer in case Mixcloud ready event fires before listener attachment or is delayed
+        setTimeout(() => {
+          if (token === mixcloudLoadToken && autoplay && !triggeredInitialSeek) {
+            triggerSeekOnce();
+          }
+        }, 1400);
         if (widget && widget.events && typeof widget.events.play?.on === "function") {
           widget.events.play.on(() => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
@@ -2127,6 +2435,133 @@
 
   window.addEventListener("message", handleMixcloudPostMessage);
 
+  // =========================================================
+  // IPHONE / HOME SCREEN APP INSTALLER
+  // =========================================================
+  let deferredInstallPrompt = null;
+
+  function setupHomeScreenInstaller() {
+    if (isStandaloneMode()) return;
+
+    const banner = $("ios-install-banner");
+    const openBtn = $("ios-install-open");
+    const dismissBtn = $("ios-install-dismiss");
+    const sheet = $("ios-guide-sheet");
+    const closeSheetBtn = $("ios-guide-close");
+    const subtitleEl = $("ios-install-subtitle");
+    const stepsEl = $("ios-guide-steps");
+
+    try {
+      const manifest = {
+        name: "BEAT Player",
+        short_name: "BEAT Player",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0c0c0e",
+        theme_color: "#d42b24",
+        icons: [
+          {
+            src: ART,
+            sizes: "600x600",
+            type: "image/png"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestUrl = URL.createObjectURL(blob);
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = manifestUrl;
+      document.head.appendChild(link);
+    } catch (_) {}
+
+    const showSheet = () => {
+      if (!sheet) return;
+      sheet.classList.add("is-visible");
+      sheet.setAttribute("aria-hidden", "false");
+    };
+
+    const hideSheet = () => {
+      if (!sheet) return;
+      sheet.classList.remove("is-visible");
+      sheet.setAttribute("aria-hidden", "true");
+    };
+
+    const showBanner = () => {
+      if (!banner || isStandaloneMode()) return;
+      banner.classList.add("is-visible");
+    };
+
+    const hideBanner = () => {
+      if (!banner) return;
+      banner.classList.remove("is-visible");
+    };
+
+    if (isIOSDevice()) {
+      if (subtitleEl) subtitleEl.textContent = "Tap Get App to pin to iPhone Home Screen";
+      setTimeout(showBanner, 900);
+    }
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (subtitleEl) subtitleEl.textContent = "Install BEAT Player on your device";
+      showBanner();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      hideBanner();
+      hideSheet();
+      showToast("BEAT Player installed");
+    });
+
+    if (openBtn) {
+      openBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+          } catch (_) {}
+          deferredInstallPrompt = null;
+          hideBanner();
+          return;
+        }
+        if (stepsEl && !isIOSDevice()) {
+          stepsEl.innerHTML = `
+            <div class="ios-guide-step">
+              <span class="ios-step-badge">1</span>
+              <div>Open your browser menu (<b>⋮</b> or <b>⋯</b>).</div>
+            </div>
+            <div class="ios-guide-step">
+              <span class="ios-step-badge">2</span>
+              <div>Select <b>Install app</b> or <b>Add to Home screen</b>.</div>
+            </div>
+          `;
+        }
+        showSheet();
+      });
+    }
+
+    if (dismissBtn) {
+      dismissBtn.addEventListener("click", () => {
+        hideBanner();
+        hideSheet();
+      });
+    }
+
+    if (closeSheetBtn) {
+      closeSheetBtn.addEventListener("click", hideSheet);
+    }
+
+    if (sheet) {
+      sheet.addEventListener("click", e => {
+        if (e.target === sheet) hideSheet();
+      });
+    }
+  }
+
+  setupHomeScreenInstaller();
   renderStreamsList();
   // Start with the selector disk open on mobile so users can browse stations immediately
   setMobileDialExpanded(true);

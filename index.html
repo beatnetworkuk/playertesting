@@ -1992,9 +1992,7 @@
     // Automatically close the Mixcloud corner popup quickly once playback is confirmed active!
     if (mode === "mix" && isNowPlaying && !isNowBuffering) {
       $("mc-popup-status-badge").textContent = "On Air";
-      if (!isStandaloneMode() && !isIOSDevice()) {
-        hideMixcloudPopup(250);
-      }
+      hideMixcloudPopup((isStandaloneMode() || isIOSDevice()) ? 900 : 250);
     }
 
     // Automatically hide the mobile selector disk when playing so the player stage takes focus

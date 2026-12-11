@@ -1142,6 +1142,8 @@
 
   const CATALOGUE_REFRESH_MS = 5 * 60 * 1000;
   const STATION_START_DELAY_MS = 700;
+  // Continuous broadcast loop anchor: 00:00:00 UTC on Friday 11 December 2026
+  const BROADCAST_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
 
   const fallback = [
     { key: "/beatdancedigital/beat-dance/", name: "BEAT Dance", picture: ART, category: "dance", owner: "BEAT Dance" },
@@ -1170,7 +1172,6 @@
   let popupAutoHideTimer = null;
   let popupDismissedManually = false;
   let mixcloudLoadToken = 0;
-  const randomizedShowsMap = Object.create(null);
 
   // Orbital Dial State
   const FOCAL_ANGLE_DEG = 45;
@@ -1317,8 +1318,21 @@
     } catch (e) {}
   }
 
-  // Automatically skips to a random starting position on the first play of each show
-  function handleRandomSkipAndPlay(widgetInstance, showKey, token) {
+  // Calculates exact elapsed seconds in a continuous loop anchored to Fri 11 Dec 2026 00:00:00 UTC
+  function getContinuousLoopSeekSecond(durationSeconds, fallbackDurationSeconds = 0) {
+    const effectiveDuration = (typeof durationSeconds === "number" && durationSeconds > 0)
+      ? durationSeconds
+      : (typeof fallbackDurationSeconds === "number" && fallbackDurationSeconds > 0 ? fallbackDurationSeconds : 0);
+
+    if (effectiveDuration <= 0) return 0;
+
+    const elapsedSeconds = Math.floor((Date.now() - BROADCAST_EPOCH_MS) / 1000);
+    const wrappedPosition = ((elapsedSeconds % effectiveDuration) + effectiveDuration) % effectiveDuration;
+    return Math.floor(wrappedPosition);
+  }
+
+  // Seeks directly into the continuous broadcast position whenever tuning into a station
+  function handleContinuousLoopSeekAndPlay(widgetInstance, showKey, token) {
     if (!widgetInstance || token !== mixcloudLoadToken) return;
 
     try {
@@ -1328,25 +1342,28 @@
       widgetInstance.play();
     } catch (e) {}
 
-    if (randomizedShowsMap[showKey]) return;
-    randomizedShowsMap[showKey] = true;
-
     setTimeout(() => {
       if (token !== mixcloudLoadToken || mode !== "mix") return;
       try {
         widgetInstance.getDuration().then(duration => {
           if (token !== mixcloudLoadToken || mode !== "mix") return;
           const totalDuration = (typeof duration === "number" && duration > 0) ? duration : 0;
-          const maxRandomTime = totalDuration > 900
-            ? totalDuration - 600
-            : (totalDuration > 300 ? totalDuration / 2 : 0);
-          const randomSecond = maxRandomTime > 0 ? Math.floor(Math.random() * maxRandomTime) : 0;
+          if (totalDuration > 0 && activeShow?.key === showKey && !activeShow.duration) {
+            activeShow.duration = totalDuration;
+          }
+          const fallbackDuration = activeShow?.key === showKey ? (Number(activeShow?.duration) || 0) : 0;
+          const targetSecond = getContinuousLoopSeekSecond(totalDuration, fallbackDuration);
 
-          if (randomSecond > 30) {
-            widgetInstance.seek(randomSecond);
+          if (targetSecond > 2) {
+            widgetInstance.seek(targetSecond);
           }
           widgetInstance.play();
         }).catch(() => {
+          const fallbackDuration = activeShow?.key === showKey ? (Number(activeShow?.duration) || 0) : 0;
+          const targetSecond = getContinuousLoopSeekSecond(0, fallbackDuration);
+          if (targetSecond > 2) {
+            try { widgetInstance.seek(targetSecond); } catch (e) {}
+          }
           widgetInstance.play();
         });
       } catch (e) {
@@ -1444,7 +1461,7 @@
           }
 
           if (autoplay && mode === "mix") {
-            handleRandomSkipAndPlay(instance, showKey, token);
+            handleContinuousLoopSeekAndPlay(instance, showKey, token);
           } else {
             checkMixcloudPlayingState();
           }
@@ -1937,13 +1954,9 @@
 
       if (mixcloudWidget && mixcloudReady) {
         try {
-          if (!randomizedShowsMap[activeShow?.key]) {
-            handleRandomSkipAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
-          } else {
-            mixcloudWidget.play();
-          }
+          handleContinuousLoopSeekAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
         } catch (e) {
-          handleRandomSkipAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
+          handleContinuousLoopSeekAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
         }
       } else if (activeShow) {
         loadMix(activeShow, true);

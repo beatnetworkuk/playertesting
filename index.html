@@ -586,6 +586,9 @@
     text-transform: uppercase;
     color: #ff9d80;
   }
+  .mc-popup-badge.is-live {
+    color: #7ee7e3;
+  }
   .mc-popup-spinner {
     width: 9px;
     height: 9px;
@@ -593,6 +596,14 @@
     border-top-color: var(--primary-bright);
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
+  }
+  .mc-popup-badge.is-live .mc-popup-spinner {
+    border: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--secondary);
+    box-shadow: 0 0 8px rgba(30, 158, 154, 0.8);
+    animation: pulse-dot 1.4s infinite ease-in-out;
   }
   @keyframes spin {
     to { transform: rotate(360deg); }
@@ -1355,11 +1366,11 @@
   </main>
 </div>
 
-<!-- Mixcloud Compact Corner Popup (Appears briefly on tune-in, disappears once audio plays!) -->
+<!-- Mixcloud Compact Corner Popup (Appears briefly on tune-in, disappears after ~2.4s of confirmed audio playback) -->
 <div class="mc-popup-backdrop" id="mc-popup-backdrop" aria-hidden="true">
   <div class="mc-popup-card" role="dialog" aria-label="Tuning Station">
     <div class="mc-popup-header">
-      <span class="mc-popup-badge">
+      <span class="mc-popup-badge" id="mc-popup-badge">
         <span class="mc-popup-spinner"></span>
         <span id="mc-popup-status-badge">Tuning In</span>
       </span>
@@ -1400,19 +1411,19 @@
 <script>
 (() => {
   "use strict";
-
   const LIVE_URL = "https://stream.rcs.revma.com/2h8r7b5mqtpwv";
   const ART = "https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=600&h=600&c=true";
   const APP_ICON = "https://i.ibb.co/yc1tRcrT/dance.png";
 
-  // API Feeds from Code 1 + Code 2
   const API_FEEDS = [
     { key: "dance", url: "https://api.mixcloud.com/beatdancedigital/cloudcasts/" },
     { key: "anthems", url: "https://api.mixcloud.com/beatdancedigital/beat-anthems/cloudcasts/" }
   ];
-
   const CATALOGUE_REFRESH_MS = 5 * 60 * 1000;
   const STATION_START_DELAY_MS = 700;
+  const IOS_POPUP_DISMISS_AFTER_PLAY_MS = 2400;
+  const DESKTOP_POPUP_DISMISS_AFTER_PLAY_MS = 1200;
+
   // Continuous broadcast loop anchor: 00:00:00 UTC on Friday 11 December 2026
   const BROADCAST_EPOCH_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
 
@@ -1434,6 +1445,7 @@
   let volume = 0.8;
   let toastTimer = null;
   let catalogueRefreshing = false;
+
   // Mixcloud Engine State
   let mixcloudWidget = null;
   let mixcloudReady = false;
@@ -1441,8 +1453,10 @@
   let lastMixcloudPosition = -1;
   let connectingTimeout = null;
   let popupAutoHideTimer = null;
+  let popupAutoHideScheduled = false;
   let popupDismissedManually = false;
   let mixcloudLoadToken = 0;
+  let confirmedAudioFrames = 0;
 
   function isIOSDevice() {
     return /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
@@ -1469,7 +1483,6 @@
   let dragMoved = false;
   let suppressOutsideCloseUntil = 0;
 
-  // Use the top-dome compact layout on narrow/split-screen widths (<= 1080px) so elements never collide
   function isCompactDomeViewport() {
     return window.matchMedia("(max-width: 1080px)").matches;
   }
@@ -1478,7 +1491,6 @@
     return isCompactDomeViewport();
   }
 
-  // Focal angle is 0° (middle-right) on wide desktop semi-circle, and 90° (bottom-center) on top dome
   function getFocalAngleDeg() {
     return isCompactDomeViewport() ? 90 : 0;
   }
@@ -1586,7 +1598,6 @@
     snapDialToIndex(normIdx);
     const station = dialStations[normIdx];
     if (!station) return;
-
     if (station.type === "live") {
       if (mode !== "live" || !playing) {
         playLive(shouldPlay);
@@ -1628,7 +1639,6 @@
   function seekWidgetToOffset(widget, seconds) {
     const targetSec = Math.max(0, Number(seconds) || 0);
     if (targetSec <= 0) return Promise.resolve(false);
-
     return new Promise(resolve => {
       let settled = false;
       const done = ok => {
@@ -1641,7 +1651,6 @@
         sendMixcloudIframeCommand("seek", targetSec);
         done(false);
       }, 900);
-
       try {
         if (widget && typeof widget.seek === "function") {
           const res = widget.seek(targetSec);
@@ -1657,7 +1666,6 @@
           return;
         }
       } catch (_) {}
-
       sendMixcloudIframeCommand("seek", targetSec);
       done(false);
     });
@@ -1666,7 +1674,6 @@
   function handleContinuousLoopSeekAndPlay(widget, showKey, token) {
     if (!widget || token !== mixcloudLoadToken) return;
     let didStart = false;
-
     const startPlay = () => {
       if (didStart || token !== mixcloudLoadToken || !widget) return;
       didStart = true;
@@ -1706,7 +1713,6 @@
         const seekSec = getContinuousSeekSeconds(numericDur);
         if (seekSec > 0) {
           await seekWidgetToOffset(widget, seekSec);
-          // Re-verify position once after a short moment in case widget jumped back to 0 on play
           setTimeout(async () => {
             if (token !== mixcloudLoadToken || !widget || typeof widget.getPosition !== "function") return;
             try {
@@ -1747,16 +1753,86 @@
         startPlay();
       }
     };
-
     resolveDurationAndSeek(6);
+  }
+
+  function showMixcloudPopup(showName = "BEAT Station", statusLabel = "Tuning In", hintText = "Starting stream…", isLiveAudio = false) {
+    if (popupDismissedManually) return;
+    const backdrop = $("mc-popup-backdrop");
+    if (!backdrop) return;
+    $("mc-popup-title").textContent = showName;
+    $("mc-popup-status-badge").textContent = statusLabel;
+    const badgeEl = $("mc-popup-badge");
+    if (badgeEl) badgeEl.classList.toggle("is-live", Boolean(isLiveAudio));
+    const hintEl = $("mc-popup-hint");
+    if (hintEl) hintEl.textContent = hintText;
+    backdrop.classList.add("is-visible");
+    backdrop.setAttribute("aria-hidden", "false");
+  }
+
+  function cancelPopupAutoHide() {
+    clearTimeout(popupAutoHideTimer);
+    popupAutoHideTimer = null;
+    popupAutoHideScheduled = false;
+  }
+
+  function hideMixcloudPopup(delayMs = 250) {
+    clearTimeout(popupAutoHideTimer);
+    popupAutoHideTimer = setTimeout(() => {
+      popupAutoHideScheduled = false;
+      const backdrop = $("mc-popup-backdrop");
+      if (!backdrop) return;
+      backdrop.classList.remove("is-visible");
+      backdrop.setAttribute("aria-hidden", "true");
+    }, delayMs);
+  }
+
+  function schedulePopupDismissAfterConfirmedAudio() {
+    if (popupDismissedManually || popupAutoHideScheduled || mode !== "mix") return;
+    const backdrop = $("mc-popup-backdrop");
+    if (!backdrop || !backdrop.classList.contains("is-visible")) return;
+
+    popupAutoHideScheduled = true;
+    const badgeEl = $("mc-popup-badge");
+    if (badgeEl) badgeEl.classList.add("is-live");
+    $("mc-popup-status-badge").textContent = "On Air";
+    const hintEl = $("mc-popup-hint");
+    if (hintEl) hintEl.textContent = "Audio playing • Closing mini player…";
+
+    const dismissDelay = (isIOSDevice() || isStandaloneMode())
+      ? IOS_POPUP_DISMISS_AFTER_PLAY_MS
+      : DESKTOP_POPUP_DISMISS_AFTER_PLAY_MS;
+    hideMixcloudPopup(dismissDelay);
+  }
+
+  function confirmRealMixcloudAudioProgress(deltaSeconds = 0) {
+    if (mode !== "mix") return;
+    if (deltaSeconds > 0.08) {
+      confirmedAudioFrames += 1;
+    }
+    if (!playing || buffering) {
+      setPlaybackVisuals(true, false, "Live Radio • Playing now");
+    }
+    // On iPhone/iOS, wait for two consecutive position ticks (~1.0s of real clock advancement)
+    // before starting the 2.4s dismiss countdown so buffered-but-silent states don't close early.
+    const requiredFrames = (isIOSDevice() || isStandaloneMode()) ? 2 : 1;
+    if (confirmedAudioFrames >= requiredFrames) {
+      schedulePopupDismissAfterConfirmedAudio();
+    }
   }
 
   function checkMixcloudPlayingState() {
     if (mode !== "mix" || !mixcloudWidget || typeof mixcloudWidget.isPlaying !== "function") return;
     try {
       mixcloudWidget.isPlaying().then(isNow => {
-        if (mode === "mix" && isNow) {
-          setPlaybackVisuals(true, false, "Live Radio • Playing now");
+        if (mode !== "mix") return;
+        if (isNow) {
+          if (!playing || buffering) {
+            setPlaybackVisuals(true, false, "Live Radio • Playing now");
+          }
+          if (!isIOSDevice() && !isStandaloneMode()) {
+            schedulePopupDismissAfterConfirmedAudio();
+          }
         }
       }).catch(() => {});
     } catch (e) {}
@@ -1765,10 +1841,11 @@
   function mountFreshMixcloudIframe(showKey, autoplay, token) {
     const shell = $("mc-iframe-shell");
     if (!shell) return;
-
     clearInterval(mixcloudSyncInterval);
     mixcloudSyncInterval = null;
     lastMixcloudPosition = -1;
+    confirmedAudioFrames = 0;
+    cancelPopupAutoHide();
     mixcloudReady = false;
     mixcloudWidget = null;
 
@@ -1780,7 +1857,6 @@
     iframe.src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&autoplay=${autoplay ? 1 : 0}&feed=${encodedFeed}`;
     iframe.allow = "autoplay; encrypted-media; fullscreen; microphone";
     iframe.title = "BEAT Station Player";
-
     shell.innerHTML = "";
     shell.appendChild(iframe);
 
@@ -1809,29 +1885,54 @@
             triggerSeekOnce();
           });
         }
-        // Fallback timer in case Mixcloud ready event fires before listener attachment or is delayed
+
         setTimeout(() => {
           if (token === mixcloudLoadToken && autoplay && !triggeredInitialSeek) {
             triggerSeekOnce();
           }
         }, 1400);
+
+        if (widget && widget.events && typeof widget.events.progress?.on === "function") {
+          widget.events.progress.on((seconds) => {
+            if (token !== mixcloudLoadToken || mode !== "mix") return;
+            const numericPos = Number(seconds);
+            if (Number.isFinite(numericPos) && numericPos >= 0) {
+              const delta = lastMixcloudPosition >= 0 ? (numericPos - lastMixcloudPosition) : 0;
+              lastMixcloudPosition = numericPos;
+              if (delta > 0.08 && delta < 5) {
+                confirmRealMixcloudAudioProgress(delta);
+              }
+            }
+          });
+        }
+
         if (widget && widget.events && typeof widget.events.play?.on === "function") {
           widget.events.play.on(() => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
             setPlaybackVisuals(true, false, "Live Radio • Playing now");
+            // On iPhone, wait for actual position progress before hiding; on desktop, schedule immediately
+            if (!isIOSDevice() && !isStandaloneMode()) {
+              schedulePopupDismissAfterConfirmedAudio();
+            }
           });
         }
+
         if (widget && widget.events && typeof widget.events.pause?.on === "function") {
           widget.events.pause.on(() => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
+            confirmedAudioFrames = 0;
+            cancelPopupAutoHide();
             if (!buffering) {
               setPlaybackVisuals(false, false, "Paused");
             }
           });
         }
+
         if (widget && widget.events && typeof widget.events.ended?.on === "function") {
           widget.events.ended.on(() => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
+            confirmedAudioFrames = 0;
+            cancelPopupAutoHide();
             stepDial(1);
           });
         }
@@ -1855,8 +1956,9 @@
           const numericPos = Number(pos);
           const numericDur = Number(dur);
           if (Number.isFinite(numericPos) && numericPos >= 0) {
-            if (lastMixcloudPosition >= 0 && Math.abs(numericPos - lastMixcloudPosition) > 0.05 && !playing) {
-              setPlaybackVisuals(true, false, "Live Radio • Playing now");
+            const delta = lastMixcloudPosition >= 0 ? (numericPos - lastMixcloudPosition) : 0;
+            if (delta > 0.08 && delta < 5) {
+              confirmRealMixcloudAudioProgress(delta);
             }
             if (
               Number.isFinite(numericDur) &&
@@ -1873,7 +1975,7 @@
         });
       }
       checkMixcloudPlayingState();
-    }, 900);
+    }, 550);
   }
 
   function handleMixcloudPostMessage(event) {
@@ -1884,10 +1986,26 @@
       const evtName = String(payload?.event || payload?.type || "").toLowerCase();
       if (mode !== "mix") return;
       if (evtName.includes("ended") || evtName.includes("finish") || evtName.includes("complete")) {
+        confirmedAudioFrames = 0;
+        cancelPopupAutoHide();
         stepDial(1);
+      } else if (evtName.includes("progress")) {
+        const pos = Number(payload?.data?.position ?? payload?.position);
+        if (Number.isFinite(pos) && pos >= 0) {
+          const delta = lastMixcloudPosition >= 0 ? (pos - lastMixcloudPosition) : 0;
+          lastMixcloudPosition = pos;
+          if (delta > 0.08 && delta < 5) {
+            confirmRealMixcloudAudioProgress(delta);
+          }
+        }
       } else if (evtName.includes("play") && !evtName.includes("pause")) {
         setPlaybackVisuals(true, false, "Live Radio • Playing now");
+        if (!isIOSDevice() && !isStandaloneMode()) {
+          schedulePopupDismissAfterConfirmedAudio();
+        }
       } else if (evtName.includes("pause")) {
+        confirmedAudioFrames = 0;
+        cancelPopupAutoHide();
         if (!buffering) {
           setPlaybackVisuals(false, false, "Paused");
         }
@@ -1897,37 +2015,13 @@
     }
   }
 
-  function showMixcloudPopup(showName = "BEAT Station", statusLabel = "Tuning In", hintText = "Starting stream…") {
-    if (popupDismissedManually) return;
-    const backdrop = $("mc-popup-backdrop");
-    if (!backdrop) return;
-    $("mc-popup-title").textContent = showName;
-    $("mc-popup-status-badge").textContent = statusLabel;
-    const hintEl = $("mc-popup-hint");
-    if (hintEl) hintEl.textContent = hintText;
-    backdrop.classList.add("is-visible");
-    backdrop.setAttribute("aria-hidden", "false");
-  }
-
-  function hideMixcloudPopup(delayMs = 250) {
-    clearTimeout(popupAutoHideTimer);
-    popupAutoHideTimer = setTimeout(() => {
-      const backdrop = $("mc-popup-backdrop");
-      if (!backdrop) return;
-      backdrop.classList.remove("is-visible");
-      backdrop.setAttribute("aria-hidden", "true");
-    }, delayMs);
-  }
-
   function setPlaybackVisuals(isNowPlaying, isNowBuffering = false, customStatus = "") {
     playing = isNowPlaying;
     buffering = isNowBuffering;
-
     if (connectingTimeout) {
       clearTimeout(connectingTimeout);
       connectingTimeout = null;
     }
-
     if (isNowBuffering) {
       connectingTimeout = setTimeout(() => {
         if (buffering) {
@@ -1940,7 +2034,8 @@
                 isIOSDevice() ? "Tap Play on iPhone" : "Tap Play Below",
                 isIOSDevice()
                   ? "iPhone Safari requires a tap inside the widget to start audio"
-                  : "Tap the ▶ button below to start audio"
+                  : "Tap the ▶ button below to start audio",
+                false
               );
             }
           } else {
@@ -1958,7 +2053,6 @@
     const prompt = $("select-prompt");
 
     if (eq) eq.classList.toggle("paused", !isNowPlaying || isNowBuffering);
-
     if (heroPlay) {
       if (isNowBuffering) {
         heroPlay.innerHTML = `⏳ <span>Connecting…</span>`;
@@ -1968,7 +2062,6 @@
         heroPlay.innerHTML = `▶ <span>${mode === "live" ? "Listen live" : "Play station"}</span>`;
       }
     }
-
     if (miniPlay) {
       miniPlay.textContent = isNowBuffering ? "⏳" : (isNowPlaying ? "Ⅱ" : "▶");
     }
@@ -1980,7 +2073,6 @@
             ? "Live Radio • Playing now"
             : "Live Radio • Paused")
     );
-
     if (subline) subline.textContent = activeStatusText;
     if (miniSub) miniSub.textContent = activeStatusText;
     if (prompt) {
@@ -1989,38 +2081,7 @@
         : "Select a station to listen";
     }
 
-    // Automatically close the Mixcloud corner popup quickly once playback is confirmed active!
-    if (mode === "mix" && isNowPlaying && !isNowBuffering) {
-      $("mc-popup-status-badge").textContent = "On Air";
-      hideMixcloudPopup((isStandaloneMode() || isIOSDevice()) ? 900 : 250);
-    }
-
-    // Automatically hide the mobile selector disk when playing so the player stage takes focus
-  function showMixcloudPopup(showName = "BEAT Station", statusLabel = "Tuning In", hintText = "Starting stream…") {
-    if (popupDismissedManually) return;
-    clearTimeout(popupAutoHideTimer);
-    const backdrop = $("mc-popup-backdrop");
-    if (!backdrop) return;
-    $("mc-popup-title").textContent = showName;
-    $("mc-popup-status-badge").textContent = statusLabel;
-    const hintEl = $("mc-popup-hint");
-    if (hintEl) hintEl.textContent = hintText;
-    backdrop.classList.add("is-visible");
-    backdrop.setAttribute("aria-hidden", "false");
-  }
-
-  function hideMixcloudPopup(delayMs = 250) {
-    clearTimeout(popupAutoHideTimer);
-    popupAutoHideTimer = setTimeout(() => {
-      const backdrop = $("mc-popup-backdrop");
-      if (!backdrop) return;
-      backdrop.classList.remove("is-visible");
-      backdrop.setAttribute("aria-hidden", "true");
-    }, delayMs);
-  }
-
     renderStreamsList();
-    return;
   }
 
   function renderStreamsList() {
@@ -2035,7 +2096,6 @@
     if (!isDraggingDial && Math.abs(dialAngle - targetDialAngle) > 360) {
       dialAngle = targetDialAngle;
     }
-
     ring.innerHTML = dialStations.map((st, idx) => {
       const isFocal = idx === activeDialIndex;
       return `
@@ -2045,7 +2105,6 @@
         </button>
       `;
     }).join("");
-
     ring.querySelectorAll(".orb-node").forEach(btn => {
       btn.addEventListener("click", e => {
         e.stopPropagation();
@@ -2064,15 +2123,10 @@
       requestAnimationFrame(updateOrbitalLayout);
       return;
     }
-
     const domeMode = isCompactDomeViewport();
     const focalDeg = domeMode ? 90 : 0;
-
     dialAngle += (targetDialAngle - dialAngle) * 0.14;
 
-    // Origin of the semi-circle inside .orbital-corner:
-    // Wide Desktop: (0, corner.offsetHeight / 2) with radius = hub.offsetWidth
-    // Top Dome (split screen / mobile): (corner.offsetWidth / 2, 0) with radius = hub.offsetHeight
     const safeTopPx = domeMode
       ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-top")) || 0
       : 0;
@@ -2081,12 +2135,10 @@
       : (hub.offsetWidth || 360);
     const originX = domeMode ? (corner.offsetWidth / 2) : 0;
     const originY = domeMode ? safeTopPx : (corner.offsetHeight / 2);
-
     const total = dialStations.length;
     const cycleSpan = total * STEP_ANGLE_DEG;
     const nodes = ring.children;
 
-    // Pick the 3 closest station slots around the active focal index so only 3 loop cleanly
     const visibleSlots = new Set([
       (((activeDialIndex - 1) % total) + total) % total,
       activeDialIndex,
@@ -2100,35 +2152,23 @@
       if (diff > cycleSpan / 2) diff -= cycleSpan;
       if (diff < -cycleSpan / 2) diff += cycleSpan;
       angleDeg = focalDeg + diff;
-
       const rad = (angleDeg * Math.PI) / 180;
       const distFromFocal = Math.abs(diff);
       const isVisible = visibleSlots.has(i) && distFromFocal <= STEP_ANGLE_DEG * 1.45;
-
-      let scale;
-      if (distFromFocal < 14) {
-        scale = 1.16;
-      } else {
-        scale = 0.92;
-      }
-
-      // Keep nodes positioned right along the expanded wheel perimeter
+      const scale = distFromFocal < 14 ? 1.16 : 0.92;
       const radialOffset = radius + (domeMode ? 6 : 18);
       const x = originX + Math.cos(rad) * radialOffset;
       const y = originY + Math.sin(rad) * radialOffset;
       const isFocal = distFromFocal < 14;
-      const isSatellite = false;
-      const isVoid = false;
 
       node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
       node.style.opacity = isVisible ? "1" : "0";
       node.style.pointerEvents = isVisible ? "auto" : "none";
       node.style.zIndex = isFocal ? "12" : "8";
       node.classList.toggle("is-focal", isFocal);
-      node.classList.toggle("is-satellite", isSatellite);
-      node.classList.toggle("is-void", isVoid);
+      node.classList.toggle("is-satellite", false);
+      node.classList.toggle("is-void", false);
     }
-
     requestAnimationFrame(updateOrbitalLayout);
   }
 
@@ -2167,7 +2207,6 @@
         setMobileDialExpanded(true);
       });
     }
-
     if (hub) {
       hub.addEventListener("click", e => {
         if (isMobileViewport() && corner.classList.contains("is-retracted")) {
@@ -2176,21 +2215,18 @@
         }
       });
     }
-
     document.addEventListener("click", e => {
       if (Date.now() < suppressOutsideCloseUntil) return;
       if (isMobileViewport() && !corner.classList.contains("is-retracted") && !corner.contains(e.target)) {
         setMobileDialExpanded(false);
       }
     });
-
     window.addEventListener("resize", () => {
       if (!isMobileViewport()) {
         setMobileDialExpanded(true);
       }
       snapDialToIndex(activeDialIndex);
     });
-
     corner.addEventListener("wheel", e => {
       e.preventDefault();
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
@@ -2216,7 +2252,6 @@
       const distPx = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
       if (distPx > 8) dragMoved = true;
       if (isCompactDomeViewport()) {
-        // Horizontal drag slides smoothly across stations in dome mode
         const dx = e.clientX - dragStartX;
         targetDialAngle = dragStartDialAngle - dx * 0.36;
       } else {
@@ -2272,7 +2307,6 @@
     catalogueRefreshing = true;
     const statusEl = $("status");
     if (!quiet && !shows.length && statusEl) statusEl.textContent = "Loading streams…";
-
     const fetched = [];
     for (const feed of API_FEEDS) {
       try {
@@ -2280,7 +2314,6 @@
         const timeoutId = controller ? setTimeout(() => controller.abort(), 4500) : null;
         const res = await fetch(feed.url, controller ? { signal: controller.signal } : {});
         if (timeoutId) clearTimeout(timeoutId);
-
         if (res.ok) {
           const data = await res.json();
           if (data && Array.isArray(data.data)) {
@@ -2293,20 +2326,14 @@
         console.warn("Mixcloud API feed warning:", feed.key, err);
       }
     }
-
     const unique = new Map();
     fetched.forEach(s => { if (s.key) unique.set(s.key, s); });
-
     if (unique.size > 0) {
       shows = [...unique.values()];
     } else if (!shows.length) {
       shows = fallback;
     }
-
     renderStreamsList();
-    if (!quiet && mode === "live" && !playing) {
-      // Ready to play
-    }
     catalogueRefreshing = false;
   }
 
@@ -2317,8 +2344,9 @@
     mode = "live";
     activeShow = null;
     popupDismissedManually = false;
+    confirmedAudioFrames = 0;
+    cancelPopupAutoHide();
     mixcloudLoadToken++;
-
     if (mixcloudWidget && mixcloudReady) {
       try { mixcloudWidget.pause(); } catch (e) {}
     }
@@ -2327,10 +2355,8 @@
     mixcloudWidget = null;
     mixcloudReady = false;
     hideMixcloudPopup(0);
-
     setActiveStream("live");
     renderStreamsList();
-
     $("hero-cover").src = ART;
     $("mini-cover").src = ART;
     $("hero-title").textContent = "BEAT North Wales";
@@ -2340,10 +2366,8 @@
     $("hero-live").innerHTML = "<i></i> Live";
     $("feature-foot-left").textContent = "BEAT Radio Network • Live Broadcast";
     $("feature-foot-right").textContent = "On Air";
-
     audio.muted = false;
     audio.volume = volume;
-
     if (autoplay) {
       setPlaybackVisuals(true, true, "Connecting live stream…");
       audio.src = LIVE_URL + "?_=" + Date.now();
@@ -2360,16 +2384,15 @@
 
   function loadMix(show, autoplay = true) {
     if (!show) return;
-
     audio.pause();
     mode = "mix";
     activeShow = show;
     popupDismissedManually = false;
+    confirmedAudioFrames = 0;
+    cancelPopupAutoHide();
     const token = ++mixcloudLoadToken;
-
     setActiveStream(show.key);
     renderStreamsList();
-
     $("hero-cover").src = show.picture;
     $("mini-cover").src = show.picture;
     $("hero-title").textContent = show.name;
@@ -2379,26 +2402,23 @@
     $("hero-live").innerHTML = "<i></i> Live";
     $("feature-foot-left").textContent = "BEAT Radio Network • Live Stream";
     $("feature-foot-right").textContent = "On Air";
-
     setPlaybackVisuals(false, autoplay, autoplay ? "Tuning into live stream…" : "Press play to start listening");
-
     if (autoplay) {
       showMixcloudPopup(
         show.name,
         "Tuning In",
         (isIOSDevice() || isStandaloneMode())
           ? "Tap ▶ inside the player below to start audio"
-          : "Starting live stream…"
+          : "Starting live stream…",
+        false
       );
     }
-
     mountFreshMixcloudIframe(show.key, autoplay, token);
   }
 
   function togglePlay() {
     audio.muted = false;
     audio.volume = volume;
-
     if (mode === "live") {
       if (playing || buffering) {
         audio.pause();
@@ -2414,19 +2434,25 @@
       if (mixcloudWidget) {
         try { mixcloudWidget.pause(); } catch (e) {}
       }
+      confirmedAudioFrames = 0;
+      cancelPopupAutoHide();
       hideMixcloudPopup(0);
       setPlaybackVisuals(false, false, "Paused");
     } else {
       popupDismissedManually = false;
-      showMixcloudPopup(activeShow?.name || "BEAT Station", "Tuning In", "Starting live stream…");
+      confirmedAudioFrames = 0;
+      cancelPopupAutoHide();
+      showMixcloudPopup(
+        activeShow?.name || "BEAT Station",
+        "Tuning In",
+        (isIOSDevice() || isStandaloneMode())
+          ? "Tap ▶ inside the player below to start audio"
+          : "Starting live stream…",
+        false
+      );
       setPlaybackVisuals(false, true, "Tuning into live stream…");
-
       if (mixcloudWidget && mixcloudReady) {
-        try {
-          handleContinuousLoopSeekAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
-        } catch (e) {
-          handleContinuousLoopSeekAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
-        }
+        handleContinuousLoopSeekAndPlay(mixcloudWidget, activeShow?.key, mixcloudLoadToken);
       } else if (activeShow) {
         loadMix(activeShow, true);
       }
@@ -2439,12 +2465,11 @@
   $("hero-play").addEventListener("click", togglePlay);
   $("mini-play").addEventListener("click", togglePlay);
   $("mini-next").addEventListener("click", () => stepDial(1));
-
   $("mc-popup-close").addEventListener("click", () => {
     popupDismissedManually = true;
+    cancelPopupAutoHide();
     hideMixcloudPopup(0);
   });
-
   $("volume").addEventListener("input", e => {
     volume = Number(e.target.value);
     audio.volume = volume;
@@ -2453,30 +2478,23 @@
       mixcloudWidget.setVolume(volume).catch(() => {});
     }
   });
-
   audio.addEventListener("playing", () => {
     if (mode === "live") setPlaybackVisuals(true, false, "Streaming live radio");
   });
   audio.addEventListener("pause", () => {
     if (mode === "live" && audio.src) setPlaybackVisuals(false, false, "Paused");
   });
-  audio.addEventListener("waiting", () => {
-    // Buffering live audio
-  });
   audio.addEventListener("error", () => {
     if (mode === "live") setPlaybackVisuals(false, false, "Stream connection paused — tap play");
   });
-
   window.addEventListener("message", handleMixcloudPostMessage);
 
   // =========================================================
   // IPHONE / HOME SCREEN APP INSTALLER
   // =========================================================
   let deferredInstallPrompt = null;
-
   function setupHomeScreenInstaller() {
     if (isStandaloneMode()) return;
-
     const banner = $("ios-install-banner");
     const openBtn = $("ios-install-open");
     const dismissBtn = $("ios-install-dismiss");
@@ -2484,7 +2502,6 @@
     const closeSheetBtn = $("ios-guide-close");
     const subtitleEl = $("ios-install-subtitle");
     const stepsEl = $("ios-guide-steps");
-
     try {
       const manifest = {
         name: "BEAT Player",
@@ -2515,18 +2532,15 @@
       sheet.classList.add("is-visible");
       sheet.setAttribute("aria-hidden", "false");
     };
-
     const hideSheet = () => {
       if (!sheet) return;
       sheet.classList.remove("is-visible");
       sheet.setAttribute("aria-hidden", "true");
     };
-
     const showBanner = () => {
       if (!banner || isStandaloneMode()) return;
       banner.classList.add("is-visible");
     };
-
     const hideBanner = () => {
       if (!banner) return;
       banner.classList.remove("is-visible");
@@ -2536,21 +2550,18 @@
       if (subtitleEl) subtitleEl.textContent = "Tap Get App to pin to iPhone Home Screen";
       setTimeout(showBanner, 900);
     }
-
     window.addEventListener("beforeinstallprompt", e => {
       e.preventDefault();
       deferredInstallPrompt = e;
       if (subtitleEl) subtitleEl.textContent = "Install BEAT Player on your device";
       showBanner();
     });
-
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
       hideBanner();
       hideSheet();
       showToast("BEAT Player installed");
     });
-
     if (openBtn) {
       openBtn.addEventListener("click", async () => {
         if (deferredInstallPrompt) {
@@ -2577,18 +2588,15 @@
         showSheet();
       });
     }
-
     if (dismissBtn) {
       dismissBtn.addEventListener("click", () => {
         hideBanner();
         hideSheet();
       });
     }
-
     if (closeSheetBtn) {
       closeSheetBtn.addEventListener("click", hideSheet);
     }
-
     if (sheet) {
       sheet.addEventListener("click", e => {
         if (e.target === sheet) hideSheet();
@@ -2598,7 +2606,6 @@
 
   setupHomeScreenInstaller();
   renderStreamsList();
-  // Start with the selector disk open on mobile so users can browse stations immediately
   setMobileDialExpanded(true);
   setupOrbitalInteractions();
   requestAnimationFrame(updateOrbitalLayout);

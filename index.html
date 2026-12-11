@@ -536,10 +536,10 @@
      ========================================================= */
   .mc-popup-backdrop {
     position: fixed;
-    right: 20px;
-    bottom: 92px;
+    right: 24px;
+    bottom: 98px;
     z-index: 60;
-    width: min(310px, calc(100vw - 32px));
+    width: auto;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -556,126 +556,75 @@
     transform: translateY(0) scale(1);
   }
   .mc-popup-card {
-    width: 100%;
+    width: fit-content;
     background: rgba(18, 18, 22, 0.96);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-bright);
     border-radius: 18px;
-    padding: 12px 14px;
+    padding: 8px;
     box-shadow:
       0 18px 44px rgba(0, 0, 0, 0.78),
       0 0 24px rgba(200, 75, 40, 0.2);
     display: flex;
     flex-direction: column;
-    gap: 8px;
-  }
-  .mc-popup-header {
-    display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .mc-popup-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #ff9d80;
-  }
-  .mc-popup-badge.is-live {
-    color: #7ee7e3;
-  }
-  .mc-popup-spinner {
-    width: 9px;
-    height: 9px;
-    border: 1.5px solid rgba(255, 157, 128, 0.35);
-    border-top-color: var(--primary-bright);
-    border-radius: 50%;
-    animation: spin 0.75s linear infinite;
-  }
-  .mc-popup-badge.is-live .mc-popup-spinner {
-    border: 0;
-    width: 8px;
-    height: 8px;
-    background: var(--secondary);
-    box-shadow: 0 0 8px rgba(30, 158, 154, 0.8);
-    animation: pulse-dot 1.4s infinite ease-in-out;
-  }
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-  .mc-popup-close {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1px solid var(--border-bright);
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-secondary);
-    display: grid;
-    place-items: center;
-    font-size: 12px;
-    transition: all 0.2s ease;
-  }
-  .mc-popup-close:hover {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-  }
-  .mc-popup-title {
-    font-family: "Anton", "Space Grotesk", sans-serif;
-    font-size: 16px;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .mc-popup-hint {
-    font-size: 12px;
-    color: var(--text-secondary);
-    line-height: 1.35;
   }
   .mc-iframe-shell {
-    width: 100%;
+    width: 112px;
     height: 60px;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     background: #0c0c10;
     border: 1px solid var(--border);
     position: relative;
   }
   .mc-iframe-shell iframe {
-    width: 100%;
+    width: 340px;
     height: 60px;
+    margin-left: -12px;
     border: 0;
+    display: block;
+  }
+  .mc-iphone-note {
+    display: none;
+    margin-top: 6px;
+    max-width: 168px;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+  .mc-popup-backdrop.show-iphone-guide .mc-iphone-note {
     display: block;
   }
 
   /* Consolidated Floating Dock Player Bar (Single Volume Control) */
   .playerbar {
     position: fixed;
-    z-index: 30;
-    bottom: 20px;
-    left: 50%;
+    z-index: 40;
+    bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    left: calc(50% + (var(--dial-radius) + 42px) * 0.5);
     transform: translateX(-50%);
-    width: min(740px, calc(100vw - 48px));
-    background: rgba(18, 18, 23, 0.92);
+    width: min(680px, calc(100vw - var(--dial-radius) - 130px));
+    min-width: 320px;
+    max-width: calc(100vw - 32px);
+    background: rgba(18, 18, 23, 0.94);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
     border: 1px solid var(--border-bright);
     border-radius: 999px;
     padding: 10px 22px 10px 12px;
     box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+    overflow: hidden;
   }
   .playerbar-inner {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, auto);
     align-items: center;
-    gap: 18px;
+    gap: 14px;
+    width: 100%;
   }
   .mini-track {
     display: flex;
@@ -753,15 +702,16 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     color: var(--text-secondary);
     font-size: 12px;
     font-weight: 600;
+    flex-shrink: 0;
   }
   .volume input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
-    width: 104px;
+    width: 88px;
     height: 5px;
     background: rgba(255, 255, 255, 0.18);
     border-radius: 999px;
@@ -1023,6 +973,13 @@
     .shell {
       padding: 28px 28px 124px calc(var(--dial-radius) + 74px);
     }
+    .playerbar {
+      left: calc(50% + (var(--dial-radius) + 36px) * 0.5);
+      width: min(620px, calc(100vw - var(--dial-radius) - 110px));
+    }
+    .volume input[type="range"] {
+      width: 72px;
+    }
   }
 
   /* Stacked Top Selector + Main Player on Narrow / Split-Screen / Mobile */
@@ -1125,53 +1082,12 @@
       font-size: 9px;
       padding: 1px 7px;
     }
-    .orbital-corner.is-retracted {
-      --dial-radius: 76px;
-      width: 210px;
-      height: calc(58px + var(--safe-top));
-    }
-    .orbital-corner.is-retracted .orbital-hub {
-      width: 176px;
-      height: calc(46px + var(--safe-top));
-      border-radius: 0 0 26px 26px;
-    }
-    .orbital-corner.is-retracted .hub-brand-stack,
-    .orbital-corner.is-retracted .orbital-ring {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .orbital-corner.is-retracted .orb-node {
-      pointer-events: none !important;
-    }
     .mobile-dial-toggle {
-      display: none;
-      position: absolute;
-      top: calc(6px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 15;
-      background: #141418;
-      color: #ffffff;
-      border: 1px solid var(--border-bright);
-      border-radius: 999px;
-      min-height: 36px;
-      padding: 6px 14px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      pointer-events: auto;
-    }
-    .orbital-corner.is-retracted .mobile-dial-toggle {
-      display: inline-flex;
+      display: none !important;
     }
     .shell,
     body.dial-open .shell {
-      padding: calc(246px + var(--safe-top)) 20px calc(108px + var(--safe-bottom));
+      padding: calc(246px + var(--safe-top)) 20px calc(116px + var(--safe-bottom));
       align-items: center;
       justify-content: flex-start;
     }
@@ -1187,10 +1103,14 @@
       gap: 18px;
     }
     .playerbar {
+      position: fixed;
       left: 50%;
+      right: auto;
       bottom: var(--safe-bottom);
-      width: min(640px, calc(100vw - 32px));
+      width: min(640px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px);
       transform: translateX(-50%);
+      z-index: 40;
     }
   }
 
@@ -1212,7 +1132,7 @@
     }
     .shell,
     body.dial-open .shell {
-      padding: calc(232px + var(--safe-top)) 14px calc(104px + var(--safe-bottom));
+      padding: calc(232px + var(--safe-top)) 14px calc(112px + var(--safe-bottom));
     }
     .feature-inner {
       padding: 16px;
@@ -1240,16 +1160,19 @@
       padding: 0 11px;
     }
     .playerbar {
+      position: fixed;
       left: 12px;
       right: 12px;
       bottom: var(--safe-bottom);
       padding: 8px 14px 8px 10px;
-      width: auto;
+      width: calc(100vw - 24px);
+      max-width: calc(100vw - 24px);
       transform: none;
+      z-index: 40;
     }
     .mc-popup-backdrop {
       right: 12px;
-      bottom: calc(66px + var(--safe-bottom));
+      bottom: calc(74px + var(--safe-bottom));
       width: min(280px, calc(100vw - 24px));
     }
     .playerbar-inner {
@@ -1307,12 +1230,9 @@
   </div>
 </div>
 
-<!-- Balanced Station Selector Hub -->
-<aside class="orbital-corner is-retracted" id="orbital-corner" aria-label="Station selector wheel">
+<!-- Balanced Station Selector Hub (Always Visible) -->
+<aside class="orbital-corner" id="orbital-corner" aria-label="Station selector wheel">
   <div class="orbital-hub" id="orbital-hub">
-    <button class="mobile-dial-toggle" id="mobile-dial-toggle" type="button" aria-expanded="false">
-      <span>◎ Stations</span>
-    </button>
     <div class="hub-brand-stack">
       <a class="brand-link" href="#" title="BEAT Player Home">
         <img class="brand-logo" src="https://i.ibb.co/TBf0XtWG/2010s-1.png" alt="BEAT Player logo">
@@ -1368,17 +1288,9 @@
 
 <!-- Mixcloud Compact Corner Popup (Appears briefly on tune-in, disappears after ~2.4s of confirmed audio playback) -->
 <div class="mc-popup-backdrop" id="mc-popup-backdrop" aria-hidden="true">
-  <div class="mc-popup-card" role="dialog" aria-label="Tuning Station">
-    <div class="mc-popup-header">
-      <span class="mc-popup-badge" id="mc-popup-badge">
-        <span class="mc-popup-spinner"></span>
-        <span id="mc-popup-status-badge">Tuning In</span>
-      </span>
-      <button type="button" class="mc-popup-close" id="mc-popup-close" title="Hide popup" aria-label="Hide popup">✕</button>
-    </div>
-    <div class="mc-popup-title" id="mc-popup-title">BEAT Station</div>
-    <div class="mc-popup-hint" id="mc-popup-hint">Tap play below if audio doesn't auto-start</div>
+  <div class="mc-popup-card" role="dialog" aria-label="Start Mixcloud Stream">
     <div class="mc-iframe-shell" id="mc-iframe-shell"></div>
+    <p class="mc-iphone-note" id="mc-iphone-note">iPhone: Tap play on the image to start audio</p>
   </div>
 </div>
 
@@ -1481,14 +1393,9 @@
   let dragStartX = 0;
   let dragStartY = 0;
   let dragMoved = false;
-  let suppressOutsideCloseUntil = 0;
 
   function isCompactDomeViewport() {
     return window.matchMedia("(max-width: 1080px)").matches;
-  }
-
-  function isMobileViewport() {
-    return isCompactDomeViewport();
   }
 
   function getFocalAngleDeg() {
@@ -1564,16 +1471,12 @@
     });
   }
 
-  function setMobileDialExpanded(expanded) {
+  function keepDialOpen() {
     const corner = $("orbital-corner");
-    const toggle = $("mobile-dial-toggle");
-    if (!corner) return;
-    const shouldExpand = !isMobileViewport() ? true : Boolean(expanded);
-    corner.classList.toggle("is-retracted", !shouldExpand);
-    document.body.classList.toggle("dial-open", isMobileViewport() && shouldExpand);
-    if (toggle) {
-      toggle.setAttribute("aria-expanded", shouldExpand ? "true" : "false");
+    if (corner) {
+      corner.classList.remove("is-retracted");
     }
+    document.body.classList.add("dial-open");
   }
 
   function snapDialToIndex(index) {
@@ -1760,14 +1663,15 @@
     if (popupDismissedManually) return;
     const backdrop = $("mc-popup-backdrop");
     if (!backdrop) return;
-    $("mc-popup-title").textContent = showName;
-    $("mc-popup-status-badge").textContent = statusLabel;
-    const badgeEl = $("mc-popup-badge");
-    if (badgeEl) badgeEl.classList.toggle("is-live", Boolean(isLiveAudio));
-    const hintEl = $("mc-popup-hint");
-    if (hintEl) hintEl.textContent = hintText;
+    backdrop.classList.toggle("show-iphone-guide", isIOSDevice());
     backdrop.classList.add("is-visible");
     backdrop.setAttribute("aria-hidden", "false");
+  }
+
+  function clearIphonePopupGuide() {
+    const backdrop = $("mc-popup-backdrop");
+    if (!backdrop) return;
+    backdrop.classList.remove("show-iphone-guide");
   }
 
   function cancelPopupAutoHide() {
@@ -1783,21 +1687,18 @@
       const backdrop = $("mc-popup-backdrop");
       if (!backdrop) return;
       backdrop.classList.remove("is-visible");
+      backdrop.classList.remove("show-iphone-guide");
       backdrop.setAttribute("aria-hidden", "true");
     }, delayMs);
   }
 
   function schedulePopupDismissAfterConfirmedAudio() {
+    clearIphonePopupGuide();
     if (popupDismissedManually || popupAutoHideScheduled || mode !== "mix") return;
     const backdrop = $("mc-popup-backdrop");
     if (!backdrop || !backdrop.classList.contains("is-visible")) return;
 
     popupAutoHideScheduled = true;
-    const badgeEl = $("mc-popup-badge");
-    if (badgeEl) badgeEl.classList.add("is-live");
-    $("mc-popup-status-badge").textContent = "On Air";
-    const hintEl = $("mc-popup-hint");
-    if (hintEl) hintEl.textContent = "Audio playing • Closing mini player…";
 
     const dismissDelay = (isIOSDevice() || isStandaloneMode())
       ? IOS_POPUP_DISMISS_AFTER_PLAY_MS
@@ -1809,12 +1710,11 @@
     if (mode !== "mix") return;
     if (deltaSeconds > 0.08) {
       confirmedAudioFrames += 1;
+      clearIphonePopupGuide();
     }
     if (!playing || buffering) {
       setPlaybackVisuals(true, false, "Live Radio • Playing now");
     }
-    // On iPhone/iOS, wait for two consecutive position ticks (~1.0s of real clock advancement)
-    // before starting the 2.4s dismiss countdown so buffered-but-silent states don't close early.
     const requiredFrames = (isIOSDevice() || isStandaloneMode()) ? 2 : 1;
     if (confirmedAudioFrames >= requiredFrames) {
       schedulePopupDismissAfterConfirmedAudio();
@@ -1856,6 +1756,7 @@
     const iframe = document.createElement("iframe");
     iframe.src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&autoplay=${autoplay ? 1 : 0}&feed=${encodedFeed}`;
     iframe.allow = "autoplay; encrypted-media; fullscreen; microphone";
+    iframe.style.pointerEvents = "auto";
     iframe.title = "BEAT Station Player";
     shell.innerHTML = "";
     shell.appendChild(iframe);
@@ -1909,8 +1810,8 @@
         if (widget && widget.events && typeof widget.events.play?.on === "function") {
           widget.events.play.on(() => {
             if (token !== mixcloudLoadToken || mode !== "mix") return;
+            clearIphonePopupGuide();
             setPlaybackVisuals(true, false, "Live Radio • Playing now");
-            // On iPhone, wait for actual position progress before hiding; on desktop, schedule immediately
             if (!isIOSDevice() && !isStandaloneMode()) {
               schedulePopupDismissAfterConfirmedAudio();
             }
@@ -1999,6 +1900,7 @@
           }
         }
       } else if (evtName.includes("play") && !evtName.includes("pause")) {
+        clearIphonePopupGuide();
         setPlaybackVisuals(true, false, "Live Radio • Playing now");
         if (!isIOSDevice() && !isStandaloneMode()) {
           schedulePopupDismissAfterConfirmedAudio();
@@ -2028,6 +1930,7 @@
           if (mode === "mix") {
             checkMixcloudPlayingState();
             if (buffering) {
+              popupDismissedManually = false;
               setPlaybackVisuals(false, false, "Tap play on the mini player");
               showMixcloudPopup(
                 activeShow?.name || "BEAT Station",
@@ -2081,6 +1984,7 @@
         : "Select a station to listen";
     }
 
+    keepDialOpen();
     renderStreamsList();
   }
 
@@ -2197,36 +2101,15 @@
 
   function setupOrbitalInteractions() {
     const corner = $("orbital-corner");
-    const hub = $("orbital-hub");
-    const mobileToggle = $("mobile-dial-toggle");
     if (!corner) return;
 
-    if (mobileToggle) {
-      mobileToggle.addEventListener("click", e => {
-        e.stopPropagation();
-        setMobileDialExpanded(true);
-      });
-    }
-    if (hub) {
-      hub.addEventListener("click", e => {
-        if (isMobileViewport() && corner.classList.contains("is-retracted")) {
-          e.stopPropagation();
-          setMobileDialExpanded(true);
-        }
-      });
-    }
-    document.addEventListener("click", e => {
-      if (Date.now() < suppressOutsideCloseUntil) return;
-      if (isMobileViewport() && !corner.classList.contains("is-retracted") && !corner.contains(e.target)) {
-        setMobileDialExpanded(false);
-      }
-    });
+    keepDialOpen();
+
     window.addEventListener("resize", () => {
-      if (!isMobileViewport()) {
-        setMobileDialExpanded(true);
-      }
+      keepDialOpen();
       snapDialToIndex(activeDialIndex);
     });
+
     corner.addEventListener("wheel", e => {
       e.preventDefault();
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
@@ -2236,8 +2119,7 @@
     }, { passive: false });
 
     corner.addEventListener("pointerdown", e => {
-      if (e.target.closest("a") || e.target.closest(".mobile-dial-toggle")) return;
-      if (isMobileViewport() && corner.classList.contains("is-retracted")) return;
+      if (e.target.closest("a")) return;
       isDraggingDial = true;
       dragMoved = false;
       dragStartX = e.clientX;
@@ -2269,7 +2151,6 @@
       const wasDrag = dragMoved;
       isDraggingDial = false;
       if (wasDrag) {
-        suppressOutsideCloseUntil = Date.now() + 350;
         const total = dialStations.length;
         if (total) {
           const focalDeg = getFocalAngleDeg();
@@ -2465,11 +2346,6 @@
   $("hero-play").addEventListener("click", togglePlay);
   $("mini-play").addEventListener("click", togglePlay);
   $("mini-next").addEventListener("click", () => stepDial(1));
-  $("mc-popup-close").addEventListener("click", () => {
-    popupDismissedManually = true;
-    cancelPopupAutoHide();
-    hideMixcloudPopup(0);
-  });
   $("volume").addEventListener("input", e => {
     volume = Number(e.target.value);
     audio.volume = volume;
@@ -2606,7 +2482,7 @@
 
   setupHomeScreenInstaller();
   renderStreamsList();
-  setMobileDialExpanded(true);
+  keepDialOpen();
   setupOrbitalInteractions();
   requestAnimationFrame(updateOrbitalLayout);
   fetchShows();

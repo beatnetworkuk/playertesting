@@ -148,7 +148,11 @@
     max-width: 100%;
     display: block;
     object-fit: contain;
-    filter: brightness(0) invert(1) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.18));
+    background: rgba(12, 12, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 16px;
+    padding: 8px 14px;
+    filter: brightness(0) invert(1) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
   }
   .sponsor-pill {
     display: inline-flex;
@@ -770,6 +774,8 @@
     }
     .brand-logo {
       height: 58px;
+      padding: 6px 12px;
+      border-radius: 14px;
     }
     .sponsor-pill {
       padding: 7px 15px;
@@ -853,6 +859,8 @@
     }
     .brand-logo {
       height: 30px;
+      padding: 4px 10px;
+      border-radius: 10px;
     }
     .sponsor-pill {
       padding: 3px 10px;
@@ -954,6 +962,8 @@
     }
     .brand-logo {
       height: 26px;
+      padding: 3px 8px;
+      border-radius: 9px;
     }
     .sponsor-logo {
       max-height: 14px;
@@ -1170,7 +1180,7 @@
   let mixcloudLoadToken = 0;
 
   // Orbital Dial State
-  const STEP_ANGLE_DEG = 32;
+  const STEP_ANGLE_DEG = 34;
   let dialStations = [];
   let dialAngle = 0;
   let targetDialAngle = 0;
@@ -1669,20 +1679,27 @@
 
       const rad = (angleDeg * Math.PI) / 180;
       const distFromFocal = Math.abs(diff);
+
+      // Mobile shows only the 3 closest icons (focal + left/right neighbor within ~1.45 steps)
+      // Desktop shows a clean 5-icon arc with consistent spacing
+      const maxAngleSpread = mobile ? (STEP_ANGLE_DEG * 1.45) : (STEP_ANGLE_DEG * 2.35);
+      const isWithinArc = distFromFocal <= maxAngleSpread;
+
       let scale;
-      if (distFromFocal <= 36) {
-        scale = 1.15 - (distFromFocal / 36) * 0.42;
+      if (!isWithinArc) {
+        scale = 0.45;
+      } else if (distFromFocal <= STEP_ANGLE_DEG) {
+        scale = 1.12 - (distFromFocal / STEP_ANGLE_DEG) * 0.28;
       } else {
-        const outerT = Math.min(1, (distFromFocal - 36) / 48);
-        scale = 0.73 - outerT * 0.40;
+        scale = 0.84;
       }
 
-      const radialOffset = radius + (scale > 0.9 ? -10 : 8);
+      const radialOffset = radius + (distFromFocal < 14 ? 4 : 12);
       const x = originX + Math.cos(rad) * radialOffset;
       const y = originY + Math.sin(rad) * radialOffset;
-      const isVisible = distFromFocal < 78;
+      const isVisible = isWithinArc;
       const isFocal = distFromFocal < 14;
-      const isSatellite = scale < 0.52;
+      const isSatellite = false;
 
       node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
       node.style.opacity = isVisible ? "1" : "0";

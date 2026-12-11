@@ -16,12 +16,12 @@
     --border: rgba(255, 255, 255, 0.08);
     --border-bright: rgba(255, 255, 255, 0.16);
     --text: #f8f8fa;
-    --text-secondary: #9898a6;
-    --text-muted: #666675;
-    --accent: #ff1e4d;
-    --accent-alt: #ff473e;
-    --accent-glow: rgba(255, 30, 77, 0.38);
-    --accent-soft: rgba(255, 30, 77, 0.14);
+    --text-secondary: #9d9ca8;
+    --text-muted: #6c6b78;
+    --accent: #d64334;
+    --accent-alt: #e45242;
+    --accent-glow: rgba(214, 67, 52, 0.42);
+    --accent-soft: rgba(214, 67, 52, 0.16);
     --radius-xl: 28px;
     --radius-lg: 20px;
     --radius-md: 14px;
@@ -40,9 +40,9 @@
   body {
     background-color: var(--bg);
     background-image:
-      radial-gradient(circle at 12% 50%, rgba(255, 30, 77, 0.16) 0%, transparent 46%),
-      radial-gradient(circle at 86% 22%, rgba(110, 48, 255, 0.07) 0%, transparent 45%),
-      radial-gradient(circle at 55% 100%, rgba(255, 71, 62, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 12% 50%, rgba(214, 67, 52, 0.18) 0%, transparent 48%),
+      radial-gradient(circle at 86% 22%, rgba(226, 77, 59, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 55% 100%, rgba(185, 52, 38, 0.1) 0%, transparent 52%),
       linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
@@ -87,12 +87,15 @@
     transform: translateY(-50%);
     width: var(--dial-radius);
     height: calc(var(--dial-radius) * 2);
-    background: radial-gradient(circle at 18% 50%, #ff2656 0%, #ff1444 58%, #e00b38 100%);
+    background:
+      radial-gradient(circle at 22% 50%, rgba(255, 118, 96, 0.28) 0%, transparent 55%),
+      linear-gradient(155deg, #e24d3b 0%, #d64334 54%, #b33124 100%);
     border-radius: 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2) 0;
+    border-right: 2px solid rgba(255, 180, 168, 0.28);
     box-shadow:
-      24px 0 70px rgba(255, 20, 68, 0.34),
-      inset -2px 0 24px rgba(0, 0, 0, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      24px 0 72px rgba(214, 67, 52, 0.36),
+      inset -4px 0 28px rgba(45, 8, 5, 0.34),
+      inset 0 1px 0 rgba(255, 215, 208, 0.34);
     pointer-events: auto;
     cursor: grab;
     overflow: hidden;
@@ -103,12 +106,13 @@
   .orbital-hub::before {
     content: "";
     position: absolute;
-    top: 6%;
-    left: -82%;
-    width: 170%;
-    height: 88%;
+    top: 4%;
+    left: -84%;
+    width: 174%;
+    height: 92%;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 225, 218, 0.22);
+    box-shadow: inset 0 0 26px rgba(255, 255, 255, 0.06);
     pointer-events: none;
   }
   .orbital-hub::after {
@@ -119,7 +123,7 @@
     width: 152%;
     height: 74%;
     border-radius: 50%;
-    border: 1px dashed rgba(255, 255, 255, 0.18);
+    border: 1px dashed rgba(255, 232, 226, 0.26);
     pointer-events: none;
   }
   .hub-brand-stack {
@@ -148,11 +152,7 @@
     max-width: 100%;
     display: block;
     object-fit: contain;
-    background: rgba(12, 12, 16, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 16px;
-    padding: 8px 14px;
-    filter: brightness(0) invert(1) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+    filter: brightness(0) invert(1) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.42));
   }
   .sponsor-pill {
     display: inline-flex;
@@ -221,17 +221,20 @@
     cursor: pointer;
     overflow: hidden;
     will-change: transform, opacity;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+  }
+  .orb-node:hover {
+    border-color: rgba(255, 255, 255, 0.48);
   }
   .orb-node:hover {
     border-color: rgba(255, 255, 255, 0.42);
   }
   .orb-node.is-focal {
-    border-color: #ffffff;
+    border-color: #ff9c8e;
     box-shadow:
-      0 22px 52px rgba(0, 0, 0, 0.85),
-      0 0 32px rgba(255, 30, 77, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      0 22px 54px rgba(0, 0, 0, 0.88),
+      0 0 34px rgba(214, 67, 52, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.36);
   }
   .orb-node-bg {
     position: absolute;
@@ -273,11 +276,16 @@
     transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   }
   .orb-node.is-focal .orb-node-tag {
-    background: rgba(255, 30, 77, 0.92);
-    border-color: rgba(255, 255, 255, 0.45);
+    background: linear-gradient(135deg, #e24d3b 0%, #c8392a 100%);
+    border-color: rgba(255, 215, 208, 0.5);
   }
-  .orb-node.is-satellite .orb-node-tag {
+  .orb-node.is-satellite .orb-node-tag,
+  .orb-node.is-void .orb-node-tag {
     opacity: 0;
+  }
+  .orb-node.is-void {
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.92);
   }
 
   /* Layout Shell */
@@ -295,9 +303,9 @@
 
   /* Live Status Pill */
   .live-pill {
-    border: 1px solid rgba(255, 30, 77, 0.38);
-    color: #ff9eb0;
-    background: rgba(255, 30, 77, 0.12);
+    border: 1px solid rgba(214, 67, 52, 0.42);
+    color: #ff9c8e;
+    background: rgba(214, 67, 52, 0.14);
     padding: 6px 14px;
     border-radius: 999px;
     font-family: "Space Grotesk", sans-serif;
@@ -308,14 +316,14 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    box-shadow: 0 0 22px rgba(255, 30, 77, 0.16);
+    box-shadow: 0 0 22px rgba(214, 67, 52, 0.18);
   }
   .live-pill i {
     width: 6px;
     height: 6px;
-    background: var(--accent);
+    background: #e24d3b;
     border-radius: 50%;
-    box-shadow: 0 0 10px var(--accent);
+    box-shadow: 0 0 10px #e24d3b;
     animation: pulse-dot 2s infinite ease-in-out;
   }
   @keyframes pulse-dot {
@@ -332,15 +340,15 @@
   .feature {
     position: relative;
     background:
-      radial-gradient(circle at 88% 12%, rgba(255, 30, 77, 0.16), transparent 54%),
-      linear-gradient(160deg, rgba(24, 24, 32, 0.8), rgba(13, 13, 18, 0.9));
+      radial-gradient(circle at 88% 12%, rgba(214, 67, 52, 0.18), transparent 54%),
+      linear-gradient(160deg, rgba(25, 22, 22, 0.84), rgba(14, 13, 13, 0.92));
     backdrop-filter: blur(26px);
     -webkit-backdrop-filter: blur(26px);
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
     overflow: hidden;
     box-shadow:
-      0 28px 70px rgba(0, 0, 0, 0.52),
+      0 28px 70px rgba(0, 0, 0, 0.56),
       inset 0 1px 0 rgba(255, 255, 255, 0.09);
   }
   .feature-inner {
@@ -370,7 +378,7 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow:
       0 24px 52px rgba(0, 0, 0, 0.68),
-      0 0 40px rgba(255, 30, 77, 0.14);
+      0 0 40px rgba(214, 67, 52, 0.16);
   }
   .cover-wrap img {
     width: 100%;
@@ -399,9 +407,9 @@
     flex-wrap: wrap;
   }
   .primary {
-    background: linear-gradient(135deg, #ff2656 0%, #e00b38 100%);
+    background: linear-gradient(135deg, #e24d3b 0%, #c83828 100%);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 196, 186, 0.26);
     border-radius: 999px;
     padding: 15px 30px;
     font-family: "Space Grotesk", sans-serif;
@@ -412,14 +420,14 @@
     align-items: center;
     gap: 10px;
     box-shadow:
-      0 12px 30px rgba(255, 30, 77, 0.38),
-      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      0 12px 30px rgba(214, 67, 52, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
     transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .primary:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 16px 38px rgba(255, 30, 77, 0.52),
+      0 16px 38px rgba(214, 67, 52, 0.54),
       inset 0 1px 0 rgba(255, 255, 255, 0.36);
     filter: brightness(1.06);
   }
@@ -503,7 +511,7 @@
   }
   .mc-popup-card {
     width: 100%;
-    background: rgba(18, 18, 24, 0.94);
+    background: rgba(18, 17, 17, 0.95);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -511,7 +519,7 @@
     padding: 12px 14px;
     box-shadow:
       0 18px 44px rgba(0, 0, 0, 0.78),
-      0 0 24px rgba(255, 30, 77, 0.16),
+      0 0 24px rgba(214, 67, 52, 0.18),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
     display: flex;
     flex-direction: column;
@@ -532,13 +540,13 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #ff9eb0;
+    color: #ff9c8e;
   }
   .mc-popup-spinner {
     width: 8px;
     height: 8px;
-    border: 1.5px solid rgba(255, 158, 176, 0.3);
-    border-top-color: #ff1e4d;
+    border: 1.5px solid rgba(255, 156, 142, 0.32);
+    border-top-color: #d64334;
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
   }
@@ -763,7 +771,7 @@
     display: none;
   }
 
-  /* Responsive Breakpoints */
+  /* Narrow / Split-Screen Desktop & Tablet Breakpoints */
   @media (max-width: 1120px) {
     :root {
       --dial-radius: 300px;
@@ -798,26 +806,26 @@
       width: min(760px, calc(100vw - (var(--dial-radius) + 102px)));
     }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
     :root {
-      --dial-radius: 215px;
+      --dial-radius: 138px;
     }
     body {
       background-image:
-        radial-gradient(circle at 50% 6%, rgba(255, 30, 77, 0.22) 0%, transparent 48%),
-        radial-gradient(circle at 86% 32%, rgba(110, 48, 255, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 55% 100%, rgba(255, 71, 62, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 6%, rgba(214, 67, 52, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 86% 32%, rgba(226, 77, 59, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 55% 100%, rgba(185, 52, 38, 0.1) 0%, transparent 52%),
         linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
     }
-    /* Top-Center Semi-Circular Dome on Mobile */
+    /* Top-Center Semi-Circular Dome on Narrow / Split-Screen Desktop & Mobile */
     .orbital-corner {
       position: fixed;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(var(--dial-radius) * 2 + 150px);
-      height: calc(var(--dial-radius) + 95px);
+      width: calc(var(--dial-radius) * 2 + 120px);
+      height: calc(var(--dial-radius) + 74px);
       z-index: 35;
       transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -827,12 +835,16 @@
       transform: translateX(-50%);
       width: calc(var(--dial-radius) * 2);
       height: var(--dial-radius);
-      background: radial-gradient(circle at 50% 18%, #ff2656 0%, #ff1444 58%, #e00b38 100%);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 118, 96, 0.28) 0%, transparent 56%),
+        linear-gradient(180deg, #e24d3b 0%, #d64334 58%, #b33124 100%);
       border-radius: 0 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2);
+      border-right: 0;
+      border-bottom: 2px solid rgba(255, 180, 168, 0.28);
       box-shadow:
-        0 22px 60px rgba(255, 20, 68, 0.36),
-        inset 0 -2px 24px rgba(0, 0, 0, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        0 20px 52px rgba(214, 67, 52, 0.34),
+        inset 0 -4px 20px rgba(45, 8, 5, 0.32),
+        inset 0 1px 0 rgba(255, 215, 208, 0.34);
       transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.38s ease;
     }
     .orbital-hub::before {
@@ -848,38 +860,57 @@
       height: 152%;
     }
     .hub-brand-stack {
-      top: 14px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%);
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 4px;
       max-width: 84%;
       transition: opacity 0.25s ease, transform 0.3s ease;
     }
     .brand-logo {
-      height: 30px;
-      padding: 4px 10px;
-      border-radius: 10px;
+      height: 26px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+      filter: brightness(0) invert(1) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
     }
     .sponsor-pill {
-      padding: 3px 10px;
+      padding: 2px 9px;
     }
     .sponsor-logo {
-      max-height: 15px;
-      max-width: 112px;
+      max-height: 13px;
+      max-width: 102px;
     }
     .dial-hint {
-      font-size: 9px;
-      padding: 3px 9px;
+      font-size: 8px;
+      padding: 2px 8px;
     }
     .orb-node {
-      width: 108px;
-      height: 108px;
-      margin-left: -54px;
-      margin-top: -54px;
+      width: 78px;
+      height: 78px;
+      margin-left: -39px;
+      margin-top: -39px;
+      border-width: 2px;
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
-    /* Retracted Mobile Top Pill State (automatically activates when playing!) */
+    .orb-node.is-focal {
+      border-color: #ff9c8e;
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.85),
+        0 0 24px rgba(214, 67, 52, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+    .orb-node-tag {
+      bottom: 6px;
+      font-size: 7px;
+      padding: 1px 6px;
+    }
+    /* Retracted Top Pill State (automatically activates when playing) */
     .orbital-corner.is-retracted {
       --dial-radius: 86px;
       width: 210px;
@@ -929,79 +960,78 @@
       display: inline-flex;
     }
     .shell {
-      padding: 84px 18px 116px;
-      align-items: stretch;
+      padding: 218px 24px 112px;
+      align-items: center;
       justify-content: flex-start;
       transition: padding-top 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .shell,
     body.dial-open .shell {
-      padding-top: 292px;
+      padding-top: 218px;
+    }
+    main {
+      max-width: 660px;
     }
     .feature-inner {
-      padding: 24px;
+      padding: 20px 22px;
+      gap: 18px;
     }
     .feature-content {
-      grid-template-columns: 130px 1fr;
-      gap: 20px;
+      grid-template-columns: 116px 1fr;
+      gap: 18px;
     }
     .playerbar {
-      left: 16px;
-      right: 16px;
+      left: 50%;
+      right: auto;
       bottom: 14px;
-      width: auto;
-      transform: none;
+      width: min(660px, calc(100vw - 36px));
+      transform: translateX(-50%);
     }
   }
   @media (max-width: 560px) {
     :root {
-      --dial-radius: 192px;
+      --dial-radius: 132px;
     }
     .orbital-corner {
-      width: calc(var(--dial-radius) * 2 + 124px);
-      height: calc(var(--dial-radius) + 84px);
+      width: calc(var(--dial-radius) * 2 + 104px);
+      height: calc(var(--dial-radius) + 70px);
     }
     .brand-logo {
-      height: 26px;
-      padding: 3px 8px;
-      border-radius: 9px;
+      height: 23px;
     }
     .sponsor-logo {
-      max-height: 14px;
-      max-width: 98px;
+      max-height: 12px;
+      max-width: 92px;
     }
     .orb-node {
-      width: 96px;
-      height: 96px;
-      margin-left: -48px;
-      margin-top: -48px;
+      width: 72px;
+      height: 72px;
+      margin-left: -36px;
+      margin-top: -36px;
     }
     .shell {
-      padding-top: 76px;
+      padding-top: 204px;
     }
+    .shell,
     body.dial-open .shell {
-      padding-top: 262px;
+      padding-top: 204px;
     }
     .feature-inner {
-      padding: 20px;
-      gap: 20px;
+      padding: 18px;
+      gap: 16px;
     }
     .feature-content {
-      grid-template-columns: 96px 1fr;
-      gap: 16px;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
     }
     .cover-wrap {
       border-radius: 16px;
     }
     .feature-copy h2 {
-      font-size: 22px;
-    }
-    .playing-meta {
-      margin-top: 10px;
-      padding: 5px 11px;
-      font-size: 12px;
+      font-size: 21px;
     }
     .controls {
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .primary {
       padding: 11px 20px;
@@ -1179,6 +1209,11 @@
   let popupDismissedManually = false;
   let mixcloudLoadToken = 0;
 
+  function isIOSDevice() {
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
   // Orbital Dial State
   const STEP_ANGLE_DEG = 34;
   let dialStations = [];
@@ -1194,8 +1229,18 @@
   let dragMoved = false;
   let suppressOutsideCloseUntil = 0;
 
+  // Use the top-dome compact layout on narrow/split-screen widths (<= 1080px) so elements never collide
+  function isCompactDomeViewport() {
+    return window.matchMedia("(max-width: 1080px)").matches;
+  }
+
   function isMobileViewport() {
-    return window.matchMedia("(max-width: 900px)").matches;
+    return isCompactDomeViewport();
+  }
+
+  // Focal angle is 0° (middle-right) on wide desktop semi-circle, and 90° (bottom-center) on top dome
+  function getFocalAngleDeg() {
+    return isCompactDomeViewport() ? 90 : 0;
   }
 
   // Focal angle is 0° (middle-right) on desktop semi-circle, and 90° (bottom-center) on mobile top dome
@@ -1243,15 +1288,17 @@
               setPlaybackVisuals(false, false, "Tap play on the mini player");
               showMixcloudPopup(
                 activeShow?.name || "BEAT Station",
-                "Tap Play Below",
-                "Tap the ▶ button below to start audio"
+                isIOSDevice() ? "Tap Play on iPhone" : "Tap Play Below",
+                isIOSDevice()
+                  ? "iPhone Safari requires a tap inside the widget to start audio"
+                  : "Tap the ▶ button below to start audio"
               );
             }
           } else {
             setPlaybackVisuals(false, false, "Tap play to start live stream");
           }
         }
-      }, 4500);
+      }, isIOSDevice() ? 2200 : 4500);
     }
 
     const eq = $("eq");
@@ -1333,12 +1380,28 @@
   function handleContinuousLoopSeekAndPlay(widgetInstance, showKey, token) {
     if (!widgetInstance || token !== mixcloudLoadToken) return;
 
-    try {
-      if (typeof widgetInstance.setVolume === "function") {
-        widgetInstance.setVolume(volume).catch(() => {});
+    const triggerPlay = async () => {
+      try {
+        if (typeof widgetInstance.setVolume === "function") {
+          // iOS Safari often allows autoplay more reliably when starting unmuted after user gesture,
+          // or briefly nudging play/pause/play if Mixcloud's iframe is still initializing.
+          await Promise.resolve(widgetInstance.setVolume(volume)).catch(() => {});
+        }
+        await Promise.resolve(widgetInstance.play());
+      } catch (e) {}
+
+      if (isIOSDevice() && token === mixcloudLoadToken) {
+        // Nudge playback once after a short settle so iOS WebKit unlocks the widget audio context
+        setTimeout(async () => {
+          if (token !== mixcloudLoadToken || mode !== "mix" || playing) return;
+          try {
+            await Promise.resolve(widgetInstance.play());
+          } catch (e) {}
+        }, 350);
       }
-      widgetInstance.play();
-    } catch (e) {}
+    };
+
+    triggerPlay();
 
     setTimeout(() => {
       if (token !== mixcloudLoadToken || mode !== "mix") return;
@@ -1353,19 +1416,19 @@
           const targetSecond = getContinuousLoopSeekSecond(totalDuration, fallbackDuration);
 
           if (targetSecond > 2) {
-            widgetInstance.seek(targetSecond);
+            try { widgetInstance.seek(targetSecond); } catch (e) {}
           }
-          widgetInstance.play();
+          Promise.resolve(widgetInstance.play()).catch(() => {});
         }).catch(() => {
           const fallbackDuration = activeShow?.key === showKey ? (Number(activeShow?.duration) || 0) : 0;
           const targetSecond = getContinuousLoopSeekSecond(0, fallbackDuration);
           if (targetSecond > 2) {
             try { widgetInstance.seek(targetSecond); } catch (e) {}
           }
-          widgetInstance.play();
+          Promise.resolve(widgetInstance.play()).catch(() => {});
         });
       } catch (e) {
-        widgetInstance.play();
+        try { widgetInstance.play(); } catch (err) {}
       }
     }, STATION_START_DELAY_MS);
   }
@@ -1414,7 +1477,7 @@
         width="100%"
         height="60"
         frameborder="0"
-        allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share;"
+        allow="encrypted-media; fullscreen; autoplay; microphone; idle-detection; speaker-selection; web-share;"
         src="${src}">
       </iframe>
     `;
@@ -1422,8 +1485,10 @@
     const iframe = $("mixcloud-iframe");
     if (!iframe) return;
 
+    let apiInitialized = false;
     const initApi = () => {
-      if (token !== mixcloudLoadToken || !window.Mixcloud) return;
+      if (apiInitialized || token !== mixcloudLoadToken || !window.Mixcloud) return;
+      apiInitialized = true;
       try {
         const instance = Mixcloud.PlayerWidget(iframe);
         instance.ready.then(() => {
@@ -1472,6 +1537,8 @@
     };
 
     iframe.addEventListener("load", initApi, { once: true });
+    // Fallback timer in case iOS Safari fires iframe load slightly differently
+    setTimeout(initApi, 600);
   }
 
   function setMobileDialExpanded(expanded) {
@@ -1484,9 +1551,10 @@
       if (toggle) toggle.setAttribute("aria-expanded", "true");
       return;
     }
-    corner.classList.toggle("is-retracted", !expanded);
-    document.body.classList.toggle("dial-open", expanded);
-    if (toggle) toggle.setAttribute("aria-expanded", String(expanded));
+    const shouldExpand = isCompactDomeViewport() ? true : Boolean(expanded);
+    corner.classList.toggle("is-retracted", !shouldExpand);
+    document.body.classList.toggle("dial-open", shouldExpand);
+    if (toggle) toggle.setAttribute("aria-expanded", String(shouldExpand));
   }
 
   function escapeHtml(s = "") {
@@ -1653,21 +1721,22 @@
       return;
     }
 
-    const mobile = isMobileViewport();
-    const focalDeg = mobile ? 90 : 0;
+    const domeMode = isCompactDomeViewport();
+    const focalDeg = domeMode ? 90 : 0;
 
     dialAngle += (targetDialAngle - dialAngle) * 0.14;
 
     // Origin of the semi-circle inside .orbital-corner:
-    // Desktop: (0, corner.offsetHeight / 2) with radius = hub.offsetWidth
-    // Mobile:  (corner.offsetWidth / 2, 0) with radius = hub.offsetHeight
-    const radius = mobile ? (hub.offsetHeight || 215) : (hub.offsetWidth || 360);
-    const originX = mobile ? (corner.offsetWidth / 2) : 0;
-    const originY = mobile ? 0 : (corner.offsetHeight / 2);
+    // Wide Desktop: (0, corner.offsetHeight / 2) with radius = hub.offsetWidth
+    // Top Dome (split screen / mobile): (corner.offsetWidth / 2, 0) with radius = hub.offsetHeight
+    const radius = domeMode ? (hub.offsetHeight || 138) : (hub.offsetWidth || 360);
+    const originX = domeMode ? (corner.offsetWidth / 2) : 0;
+    const originY = domeMode ? 0 : (corner.offsetHeight / 2);
 
     const total = dialStations.length;
     const cycleSpan = total * STEP_ANGLE_DEG;
     const nodes = ring.children;
+    const nowSec = performance.now() / 1000;
 
     for (let i = 0; i < nodes.length; i++) {
       const node = nodes[i];
@@ -1680,21 +1749,34 @@
       const rad = (angleDeg * Math.PI) / 180;
       const distFromFocal = Math.abs(diff);
 
-      // Mobile shows only the 3 closest icons (focal + left/right neighbor within ~1.45 steps)
-      // Desktop shows a clean 5-icon arc with consistent spacing
-      const maxAngleSpread = mobile ? (STEP_ANGLE_DEG * 1.45) : (STEP_ANGLE_DEG * 2.35);
+      // Show 5 icons across the arc with a larger flanking pair and a small outer void pair
+      const maxAngleSpread = STEP_ANGLE_DEG * 2.25;
       const isWithinArc = distFromFocal <= maxAngleSpread;
 
+      // Subtle breathing/orbit animation per station slot
+      const breathPhase = nowSec * 2.1 + i * 1.15;
+      const floatRadius = Math.sin(breathPhase) * 2.6;
+      const pulseScale = 1 + Math.sin(breathPhase * 1.1) * 0.024;
+
       let scale;
+      let isVoid = false;
       if (!isWithinArc) {
-        scale = 0.45;
-      } else if (distFromFocal <= STEP_ANGLE_DEG) {
-        scale = 1.12 - (distFromFocal / STEP_ANGLE_DEG) * 0.28;
+        scale = 0.24;
+      } else if (distFromFocal < 14) {
+        scale = 1.08 * pulseScale;
+      } else if (distFromFocal <= STEP_ANGLE_DEG * 1.15) {
+        // Other 2 main flanking icons made a bit larger and animated
+        scale = 0.96 * pulseScale;
+      } else if (domeMode) {
+        // Outer 2 edge icons shrink into a small void effect
+        scale = 0.34 * (1 + Math.sin(breathPhase * 0.85) * 0.03);
+        isVoid = true;
       } else {
-        scale = 0.84;
+        scale = 0.9 * pulseScale;
       }
 
-      const radialOffset = radius + (distFromFocal < 14 ? 4 : 12);
+      // Keep a consistent radial orbit around the semi-circle edge with subtle animated float
+      const radialOffset = radius + (isVoid ? 6 : 12) + floatRadius;
       const x = originX + Math.cos(rad) * radialOffset;
       const y = originY + Math.sin(rad) * radialOffset;
       const isVisible = isWithinArc;
@@ -1702,11 +1784,12 @@
       const isSatellite = false;
 
       node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
-      node.style.opacity = isVisible ? "1" : "0";
+      node.style.opacity = isVisible ? (isVoid ? "0.48" : "1") : "0";
       node.style.pointerEvents = isVisible ? "auto" : "none";
-      node.style.zIndex = isFocal ? "12" : String(Math.round(scale * 10));
+      node.style.zIndex = isFocal ? "12" : (isVoid ? "2" : String(Math.round(scale * 10)));
       node.classList.toggle("is-focal", isFocal);
       node.classList.toggle("is-satellite", isSatellite);
+      node.classList.toggle("is-void", isVoid);
     }
 
     requestAnimationFrame(updateOrbitalLayout);
@@ -1724,7 +1807,7 @@
   function getPointerDialAngle(clientX, clientY) {
     const corner = $("orbital-corner");
     const rect = corner ? corner.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
-    if (isMobileViewport()) {
+    if (isCompactDomeViewport()) {
       const originX = rect.left + rect.width / 2;
       const originY = rect.top;
       return Math.atan2(clientY - originY, clientX - originX) * (180 / Math.PI);
@@ -1794,12 +1877,19 @@
     window.addEventListener("pointermove", e => {
       if (!isDraggingDial) return;
       const distPx = Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY);
-      const currentPointerAngle = getPointerDialAngle(e.clientX, e.clientY);
-      let diff = currentPointerAngle - dragStartPointerAngle;
-      if (diff > 180) diff -= 360;
-      if (diff < -180) diff += 360;
-      if (distPx > 8 || Math.abs(diff) > 4) dragMoved = true;
-      targetDialAngle = dragStartDialAngle + diff * 1.15;
+      if (distPx > 8) dragMoved = true;
+      if (isCompactDomeViewport()) {
+        // Horizontal drag slides smoothly across stations in dome mode
+        const dx = e.clientX - dragStartX;
+        targetDialAngle = dragStartDialAngle - dx * 0.36;
+      } else {
+        const currentPointerAngle = getPointerDialAngle(e.clientX, e.clientY);
+        let diff = currentPointerAngle - dragStartPointerAngle;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        if (Math.abs(diff) > 4) dragMoved = true;
+        targetDialAngle = dragStartDialAngle + diff * 1.15;
+      }
     });
 
     window.addEventListener("pointerup", e => {
@@ -1954,7 +2044,11 @@
     setPlaybackVisuals(false, autoplay, autoplay ? "Tuning into station…" : "Press play to start listening");
 
     if (autoplay) {
-      showMixcloudPopup(show.name, "Tuning In", "Starting stream…");
+      showMixcloudPopup(
+        show.name,
+        "Tuning In",
+        isIOSDevice() ? "Starting audio — tap widget play if blocked" : "Starting stream…"
+      );
     }
 
     mountFreshMixcloudIframe(show.key, autoplay, token);
@@ -2029,9 +2123,6 @@
   });
   audio.addEventListener("waiting", () => {
     // Buffering live audio
-  });
-  audio.addEventListener("error", () => {
-    if (mode === "live") setPlaybackVisuals(false, false);
   });
   audio.addEventListener("error", () => {
     if (mode === "live") setPlaybackVisuals(false, false, "Stream connection paused — tap play");

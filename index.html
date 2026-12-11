@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090b">
-<title>BEAT Player</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #08080a;
-    --surface: rgba(20, 20, 26, 0.68);
-    --surface-elevated: rgba(30, 30, 38, 0.85);
-    --border: rgba(255, 255, 255, 0.08);
-    --border-bright: rgba(255, 255, 255, 0.16);
-    --text: #f8f8fa;
-    --text-secondary: #9d9ca8;
-    --text-muted: #6c6b78;
-    --accent: #d64334;
-    --accent-alt: #e45242;
-    --accent-glow: rgba(214, 67, 52, 0.42);
-    --accent-soft: rgba(214, 67, 52, 0.16);
-    --radius-xl: 28px;
+    --bg: #0c0c0e;
+    --surface: rgba(22, 22, 26, 0.78);
+    --surface-elevated: rgba(30, 30, 36, 0.92);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-bright: rgba(255, 255, 255, 0.2);
+    --text: #f7f7f9;
+    --text-secondary: #b6b5c2;
+    --text-muted: #8a8998;
+    --primary: #c84b28;
+    --primary-bright: #e55a32;
+    --secondary: #1e9e9a;
+    --accent-purple: #7c5cff;
+    --accent: #c84b28;
+    --accent-alt: #e55a32;
+    --accent-glow: rgba(229, 90, 50, 0.36);
+    --accent-soft: rgba(200, 75, 40, 0.16);
+    --radius-xl: 26px;
     --radius-lg: 20px;
     --radius-md: 14px;
-    --dial-radius: 360px;
+    --dial-radius: 300px;
   }
   * {
     box-sizing: border-box;
@@ -40,11 +40,11 @@
   body {
     background-color: var(--bg);
     background-image:
-      radial-gradient(circle at 12% 50%, rgba(214, 67, 52, 0.18) 0%, transparent 48%),
-      radial-gradient(circle at 86% 22%, rgba(226, 77, 59, 0.08) 0%, transparent 45%),
-      radial-gradient(circle at 55% 100%, rgba(185, 52, 38, 0.1) 0%, transparent 52%),
-      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      radial-gradient(circle at 14% 48%, rgba(200, 75, 40, 0.15) 0%, transparent 45%),
+      radial-gradient(circle at 82% 24%, rgba(30, 158, 154, 0.08) 0%, transparent 44%),
+      radial-gradient(circle at 64% 88%, rgba(124, 92, 255, 0.07) 0%, transparent 48%),
+      linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
     background-attachment: fixed;
     color: var(--text);
@@ -60,21 +60,25 @@
     cursor: pointer;
     color: inherit;
   }
+  button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 2px solid var(--primary-bright);
+    outline-offset: 2px;
+  }
   a {
     color: inherit;
     text-decoration: none;
   }
 
   /* =========================================================
-     SEMI-CIRCULAR ORBITAL HUB (Left-Edge on Desktop, Top-Center on Mobile)
+     BALANCED STATION SELECTOR HUB (Left-Edge on Desktop, Top-Center on Mobile)
      ========================================================= */
   .orbital-corner {
     position: fixed;
     top: 50%;
     left: 0;
     transform: translateY(-50%);
-    width: calc(var(--dial-radius) + 125px);
-    height: calc(var(--dial-radius) * 2 + 180px);
+    width: calc(var(--dial-radius) + 120px);
+    height: calc(var(--dial-radius) * 2 + 150px);
     z-index: 25;
     pointer-events: none;
     user-select: none;
@@ -88,14 +92,14 @@
     width: var(--dial-radius);
     height: calc(var(--dial-radius) * 2);
     background:
-      radial-gradient(circle at 22% 50%, rgba(255, 118, 96, 0.28) 0%, transparent 55%),
-      linear-gradient(155deg, #e24d3b 0%, #d64334 54%, #b33124 100%);
+      radial-gradient(circle at 22% 50%, rgba(229, 90, 50, 0.24) 0%, transparent 58%),
+      linear-gradient(155deg, #cf4f2b 0%, #c84b28 56%, #9b371c 100%);
     border-radius: 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2) 0;
-    border-right: 2px solid rgba(255, 180, 168, 0.28);
+    border-right: 2px solid rgba(255, 210, 194, 0.22);
     box-shadow:
-      24px 0 72px rgba(214, 67, 52, 0.36),
-      inset -4px 0 28px rgba(45, 8, 5, 0.34),
-      inset 0 1px 0 rgba(255, 215, 208, 0.34);
+      18px 0 54px rgba(200, 75, 40, 0.26),
+      inset -4px 0 22px rgba(32, 10, 5, 0.34),
+      inset 0 1px 0 rgba(255, 224, 214, 0.26);
     pointer-events: auto;
     cursor: grab;
     overflow: hidden;
@@ -106,87 +110,115 @@
   .orbital-hub::before {
     content: "";
     position: absolute;
-    top: 4%;
-    left: -84%;
-    width: 174%;
-    height: 92%;
+    top: 7%;
+    left: -86%;
+    width: 170%;
+    height: 86%;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 225, 218, 0.22);
-    box-shadow: inset 0 0 26px rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 232, 224, 0.18);
     pointer-events: none;
   }
   .orbital-hub::after {
     content: "";
     position: absolute;
-    top: 13%;
-    left: -74%;
-    width: 152%;
-    height: 74%;
+    top: 16%;
+    left: -76%;
+    width: 148%;
+    height: 68%;
     border-radius: 50%;
-    border: 1px dashed rgba(255, 232, 226, 0.26);
+    border: 1px dashed rgba(255, 232, 224, 0.2);
     pointer-events: none;
   }
   .hub-brand-stack {
     position: absolute;
     top: 50%;
-    left: 28px;
+    left: 20px;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
+    gap: 11px;
     z-index: 3;
-    max-width: 74%;
+    max-width: 68%;
   }
   .brand-link {
     display: inline-flex;
     align-items: center;
-    transition: transform 0.25s ease;
+    transition: transform 0.22s ease;
   }
   .brand-link:hover {
     transform: scale(1.02);
   }
   .brand-logo {
-    height: 76px;
+    height: 44px;
     width: auto;
     max-width: 100%;
     display: block;
     object-fit: contain;
-    filter: brightness(0) invert(1) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.42));
+    filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.38));
   }
   .sponsor-pill {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
     background: #141418;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    padding: 9px 20px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 4px 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+    overflow: hidden;
   }
   .sponsor-logo {
-    max-height: 38px;
-    max-width: 235px;
+    max-height: 28px;
+    max-width: 150px;
     width: auto;
     height: auto;
+    border-radius: 9px;
     display: block;
     object-fit: contain;
+  }
+  .dial-guide-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 165px;
   }
   .dial-hint {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.92);
-    background: rgba(0, 0, 0, 0.22);
-    padding: 6px 13px;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(12, 12, 15, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 5px 11px;
     border-radius: 999px;
-    backdrop-filter: blur(6px);
   }
+  .dial-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .legend-chip {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    background: rgba(12, 12, 15, 0.36);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .legend-dot.live { background: #1e9e9a; }
+  .legend-dot.channel { background: var(--primary-bright); }
 
   /* Orbiting Station Nodes Ring */
   .orbital-ring {
@@ -201,52 +233,69 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 146px;
-    height: 146px;
-    margin-left: -73px;
-    margin-top: -73px;
+    width: 118px;
+    height: 118px;
+    margin-left: -59px;
+    margin-top: -59px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, #16161c 0%, #060608 82%);
-    border: 2px solid rgba(255, 255, 255, 0.14);
+    background: radial-gradient(circle at 30% 25%, #191920 0%, #0a0a0d 84%);
+    border: 2px solid rgba(255, 255, 255, 0.16);
     box-shadow:
-      0 18px 42px rgba(0, 0, 0, 0.72),
+      0 14px 32px rgba(0, 0, 0, 0.72),
       inset 0 1px 0 rgba(255, 255, 255, 0.18);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 14px;
+    padding: 10px;
     pointer-events: auto;
     cursor: pointer;
-    overflow: hidden;
+    overflow: visible;
     will-change: transform, opacity;
-    transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    transition: border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.28s ease;
+  }
+  .orb-node[data-station-type="live"] {
+    border-color: rgba(30, 158, 154, 0.55);
+  }
+  .orb-node[data-station-type="mix"] {
+    border-color: rgba(229, 90, 50, 0.55);
   }
   .orb-node:hover {
-    border-color: rgba(255, 255, 255, 0.48);
-  }
-  .orb-node:hover {
-    border-color: rgba(255, 255, 255, 0.42);
+    border-color: #ffffff;
+    box-shadow:
+      0 18px 38px rgba(0, 0, 0, 0.85),
+      0 0 22px rgba(229, 90, 50, 0.36);
   }
   .orb-node.is-focal {
-    border-color: #ff9c8e;
+    border-width: 3.5px;
+    border-color: #ffffff;
     box-shadow:
-      0 22px 54px rgba(0, 0, 0, 0.88),
-      0 0 34px rgba(214, 67, 52, 0.52),
-      inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      0 0 0 4px var(--primary-bright),
+      0 22px 48px rgba(0, 0, 0, 0.92),
+      0 0 34px rgba(229, 90, 50, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .orb-node.is-focal::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 214, 198, 0.72);
+    pointer-events: none;
   }
   .orb-node-bg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    border-radius: 50%;
     object-fit: cover;
-    opacity: 0.94;
-    filter: none;
-    transition: opacity 0.3s ease, transform 0.4s ease;
+    opacity: 0.92;
+    transition: opacity 0.25s ease, transform 0.35s ease;
     pointer-events: none;
   }
+  .orb-node:hover .orb-node-bg,
   .orb-node.is-focal .orb-node-bg {
     opacity: 1;
     transform: scale(1.04);
@@ -255,45 +304,19 @@
     display: none;
   }
   .orb-node-tag {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #ffffff;
-    background: rgba(12, 12, 16, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 2px 9px;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-  }
-  .orb-node.is-focal .orb-node-tag {
-    background: linear-gradient(135deg, #e24d3b 0%, #c8392a 100%);
-    border-color: rgba(255, 215, 208, 0.5);
-  }
-  .orb-node.is-satellite .orb-node-tag,
-  .orb-node.is-void .orb-node-tag {
-    opacity: 0;
+    display: none;
   }
   .orb-node.is-void {
-    border-color: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.92);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.9);
   }
 
-  /* Layout Shell */
+  /* Layout Shell — Main Player Centered as Clear Focal Point */
   .shell {
     width: 100%;
     min-height: 100vh;
-    margin: 0;
-    padding: 36px 40px 124px calc(var(--dial-radius) + 92px);
+    margin: 0 auto;
+    padding: 36px 32px 128px calc(var(--dial-radius) + 84px);
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -303,28 +326,35 @@
 
   /* Live Status Pill */
   .live-pill {
-    border: 1px solid rgba(214, 67, 52, 0.42);
-    color: #ff9c8e;
-    background: rgba(214, 67, 52, 0.14);
+    border: 1px solid rgba(30, 158, 154, 0.5);
+    color: #7ee7e3;
+    background: rgba(30, 158, 154, 0.14);
     padding: 6px 14px;
     border-radius: 999px;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    box-shadow: 0 0 22px rgba(214, 67, 52, 0.18);
+  }
+  .live-pill.is-show {
+    border-color: rgba(124, 92, 255, 0.52);
+    color: #c6b8ff;
+    background: rgba(124, 92, 255, 0.15);
   }
   .live-pill i {
-    width: 6px;
-    height: 6px;
-    background: #e24d3b;
+    width: 7px;
+    height: 7px;
+    background: var(--secondary);
     border-radius: 50%;
-    box-shadow: 0 0 10px #e24d3b;
+    box-shadow: 0 0 8px rgba(30, 158, 154, 0.7);
     animation: pulse-dot 2s infinite ease-in-out;
+  }
+  .live-pill.is-show i {
+    background: var(--accent-purple);
+    box-shadow: 0 0 8px rgba(124, 92, 255, 0.7);
   }
   @keyframes pulse-dot {
     0%, 100% { opacity: 1; transform: scale(1); }
@@ -334,39 +364,44 @@
   /* Main Hero Stage */
   main {
     width: 100%;
-    max-width: 760px;
+    max-width: 740px;
     margin: 0 auto;
   }
   .feature {
     position: relative;
     background:
-      radial-gradient(circle at 88% 12%, rgba(214, 67, 52, 0.18), transparent 54%),
-      linear-gradient(160deg, rgba(25, 22, 22, 0.84), rgba(14, 13, 13, 0.92));
-    backdrop-filter: blur(26px);
-    -webkit-backdrop-filter: blur(26px);
-    border: 1px solid var(--border);
+      radial-gradient(circle at 88% 14%, rgba(200, 75, 40, 0.15), transparent 54%),
+      linear-gradient(160deg, rgba(24, 24, 29, 0.9), rgba(14, 14, 18, 0.95));
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-bright);
     border-radius: var(--radius-xl);
     overflow: hidden;
     box-shadow:
-      0 28px 70px rgba(0, 0, 0, 0.56),
-      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      0 24px 64px rgba(0, 0, 0, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
   .feature-inner {
-    padding: 36px;
+    padding: 32px;
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 24px;
   }
   .feature-top {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
     gap: 12px;
   }
+  .select-prompt {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
   .feature-content {
     display: grid;
-    grid-template-columns: minmax(170px, 236px) 1fr;
-    gap: 30px;
+    grid-template-columns: minmax(165px, 216px) 1fr;
+    gap: 28px;
     align-items: center;
   }
   .cover-wrap {
@@ -374,30 +409,35 @@
     aspect-ratio: 1;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    background: #181820;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow:
-      0 24px 52px rgba(0, 0, 0, 0.68),
-      0 0 40px rgba(214, 67, 52, 0.16);
+    background: #17171d;
+    border: 1px solid var(--border-bright);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
   }
   .cover-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.4s ease;
   }
   .feature:hover .cover-wrap img {
     transform: scale(1.03);
   }
   .feature-copy h2 {
-    font-family: "Space Grotesk", sans-serif;
-    font-weight: 700;
-    font-size: clamp(28px, 3.2vw, 42px);
-    line-height: 1.06;
-    letter-spacing: -0.03em;
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 3.8vw, 48px);
+    line-height: 1.04;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     margin: 0;
     color: #ffffff;
+  }
+  .station-subline {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
   }
   .controls {
     display: flex;
@@ -407,64 +447,61 @@
     flex-wrap: wrap;
   }
   .primary {
-    background: linear-gradient(135deg, #e24d3b 0%, #c83828 100%);
+    background: linear-gradient(135deg, var(--primary-bright) 0%, var(--primary) 100%);
     color: #ffffff;
-    border: 1px solid rgba(255, 196, 186, 0.26);
+    border: 1px solid rgba(255, 210, 196, 0.28);
     border-radius: 999px;
-    padding: 15px 30px;
-    font-family: "Space Grotesk", sans-serif;
+    padding: 13px 28px;
+    min-height: 46px;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.02em;
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    box-shadow:
-      0 12px 30px rgba(214, 67, 52, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 10px 26px var(--accent-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
   .primary:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 16px 38px rgba(214, 67, 52, 0.54),
-      inset 0 1px 0 rgba(255, 255, 255, 0.36);
-    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px rgba(229, 90, 50, 0.48);
+    filter: brightness(1.05);
   }
   .primary:active {
     transform: translateY(0);
   }
   .dial-step-btns {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    display: none;
   }
   .dial-step-btn {
-    width: 44px;
     height: 44px;
-    border-radius: 50%;
+    padding: 0 14px;
+    border-radius: 999px;
     border: 1px solid var(--border-bright);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--text);
-    display: grid;
-    place-items: center;
-    font-size: 16px;
-    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
   .dial-step-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: var(--primary-bright);
     transform: translateY(-1px);
   }
   .feature-foot {
     border-top: 1px solid var(--border);
-    padding-top: 16px;
+    padding-top: 14px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     font-size: 12px;
     font-weight: 500;
   }
@@ -472,21 +509,19 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--text-secondary);
+    color: #d7d6e2;
   }
   .foot-right::before {
     content: "";
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    background: var(--secondary);
+    box-shadow: 0 0 8px rgba(30, 158, 154, 0.65);
   }
 
   /* =========================================================
      MIXCLOUD COMPACT CORNER POPUP
-     Subtle, unobtrusive corner widget that pops up on tune-in and
-     quickly slides away once audio playback is active.
      ========================================================= */
   .mc-popup-backdrop {
     position: fixed;
@@ -511,16 +546,15 @@
   }
   .mc-popup-card {
     width: 100%;
-    background: rgba(18, 17, 17, 0.95);
+    background: rgba(18, 18, 22, 0.96);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid var(--border-bright);
     border-radius: 18px;
     padding: 12px 14px;
     box-shadow:
       0 18px 44px rgba(0, 0, 0, 0.78),
-      0 0 24px rgba(214, 67, 52, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      0 0 24px rgba(200, 75, 40, 0.2);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -535,18 +569,17 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #ff9c8e;
+    color: #ff9d80;
   }
   .mc-popup-spinner {
-    width: 8px;
-    height: 8px;
-    border: 1.5px solid rgba(255, 156, 142, 0.32);
-    border-top-color: #d64334;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid rgba(255, 157, 128, 0.35);
+    border-top-color: var(--primary-bright);
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
   }
@@ -554,15 +587,15 @@
     to { transform: rotate(360deg); }
   }
   .mc-popup-close {
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-bright);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--text-secondary);
     display: grid;
     place-items: center;
-    font-size: 10px;
+    font-size: 12px;
     transition: all 0.2s ease;
   }
   .mc-popup-close:hover {
@@ -570,18 +603,19 @@
     color: #ffffff;
   }
   .mc-popup-title {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 13px;
-    font-weight: 700;
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     color: #ffffff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .mc-popup-hint {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-secondary);
-    line-height: 1.3;
+    line-height: 1.35;
   }
   .mc-iframe-shell {
     width: 100%;
@@ -589,7 +623,7 @@
     border-radius: 12px;
     overflow: hidden;
     background: #0c0c10;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border);
     position: relative;
   }
   .mc-iframe-shell iframe {
@@ -599,29 +633,27 @@
     display: block;
   }
 
-  /* Futuristic Floating Dock Player Bar */
+  /* Consolidated Floating Dock Player Bar (Single Volume Control) */
   .playerbar {
     position: fixed;
     z-index: 30;
-    bottom: 22px;
-    left: calc(var(--dial-radius) + 92px + ((100vw - (var(--dial-radius) + 132px)) / 2));
+    bottom: 20px;
+    left: 50%;
     transform: translateX(-50%);
-    width: min(760px, calc(100vw - (var(--dial-radius) + 132px)));
-    background: rgba(16, 16, 22, 0.86);
-    backdrop-filter: blur(26px);
-    -webkit-backdrop-filter: blur(26px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    width: min(740px, calc(100vw - 48px));
+    background: rgba(18, 18, 23, 0.92);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-bright);
     border-radius: 999px;
     padding: 10px 22px 10px 12px;
-    box-shadow:
-      0 20px 50px rgba(0, 0, 0, 0.72),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
   }
   .playerbar-inner {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
   }
   .mini-track {
     display: flex;
@@ -635,13 +667,15 @@
     object-fit: cover;
     border-radius: 50%;
     background: #22222a;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid var(--border-bright);
     flex-shrink: 0;
   }
   .mini-track b {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 14px;
-    font-weight: 700;
+    font-family: "Anton", "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     display: block;
     white-space: nowrap;
     overflow: hidden;
@@ -649,7 +683,7 @@
     color: #ffffff;
   }
   .mini-track small {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-secondary);
     display: block;
     white-space: nowrap;
@@ -659,14 +693,14 @@
   .mini-controls {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
   .mini-controls button {
-    background: transparent;
-    border: 0;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid transparent;
     font-size: 15px;
-    min-width: 38px;
-    min-height: 38px;
+    min-width: 44px;
+    min-height: 44px;
     display: grid;
     place-items: center;
     color: var(--text-secondary);
@@ -674,23 +708,24 @@
     transition: all 0.2s ease;
   }
   .mini-controls button:hover:not(.play-round) {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-bright);
     color: #ffffff;
   }
   .mini-controls .play-round {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background: #ffffff;
-    color: #09090b;
+    background: var(--primary-bright);
+    color: #ffffff;
     font-size: 14px;
     display: grid;
     place-items: center;
-    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 16px var(--accent-glow);
   }
   .mini-controls .play-round:hover {
-    transform: scale(1.06);
-    background: #ffffff;
+    transform: scale(1.05);
+    background: var(--primary-bright);
   }
   .volume {
     display: flex;
@@ -699,14 +734,14 @@
     gap: 10px;
     color: var(--text-secondary);
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
   }
   .volume input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
-    width: 96px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.16);
+    width: 104px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.18);
     border-radius: 999px;
     outline: none;
     cursor: pointer;
@@ -714,30 +749,27 @@
   .volume input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: #ffffff;
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
+    border: 2px solid var(--primary-bright);
+    box-shadow: 0 0 8px var(--accent-glow);
     cursor: pointer;
-    transition: transform 0.15s ease;
-  }
-  .volume input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.15);
   }
   .volume input[type="range"]::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: #ffffff;
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
+    border: 2px solid var(--primary-bright);
+    box-shadow: 0 0 8px var(--accent-glow);
     cursor: pointer;
   }
   #volume-label {
-    min-width: 34px;
+    min-width: 36px;
     text-align: right;
+    color: #f7f7f9;
     font-variant-numeric: tabular-nums;
   }
 
@@ -749,19 +781,18 @@
     transform: translateY(-16px);
     opacity: 0;
     pointer-events: none;
-    background: rgba(22, 22, 28, 0.94);
+    background: rgba(22, 22, 28, 0.96);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid var(--border-bright);
     color: #ffffff;
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.01em;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     z-index: 45;
-    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: all 0.25s ease;
   }
   .toast.show {
     opacity: 1;
@@ -771,63 +802,60 @@
     display: none;
   }
 
-  /* Narrow / Split-Screen Desktop & Tablet Breakpoints */
-  @media (max-width: 1120px) {
+  /* Tablet & Medium Desktop Breakpoint */
+  @media (max-width: 1180px) {
     :root {
-      --dial-radius: 300px;
+      --dial-radius: 250px;
     }
     .hub-brand-stack {
-      left: 20px;
-      gap: 12px;
+      left: 16px;
+      gap: 8px;
     }
     .brand-logo {
-      height: 58px;
-      padding: 6px 12px;
-      border-radius: 14px;
+      height: 36px;
     }
     .sponsor-pill {
-      padding: 7px 15px;
+      padding: 3px 8px;
+      border-radius: 10px;
     }
     .sponsor-logo {
-      max-height: 28px;
-      max-width: 185px;
+      max-height: 22px;
+      max-width: 122px;
+      border-radius: 7px;
     }
     .orb-node {
-      width: 126px;
-      height: 126px;
-      margin-left: -63px;
-      margin-top: -63px;
+      width: 102px;
+      height: 102px;
+      margin-left: -51px;
+      margin-top: -51px;
     }
     .shell {
       padding: 28px 28px 124px calc(var(--dial-radius) + 74px);
     }
-    .playerbar {
-      left: calc(var(--dial-radius) + 74px + ((100vw - (var(--dial-radius) + 102px)) / 2));
-      width: min(760px, calc(100vw - (var(--dial-radius) + 102px)));
-    }
   }
-  @media (max-width: 1080px) {
+
+  /* Stacked Top Selector + Main Player on Narrow / Split-Screen / Mobile */
+  @media (max-width: 1020px) {
     :root {
-      --dial-radius: 138px;
+      --dial-radius: 152px;
     }
     body {
       background-image:
-        radial-gradient(circle at 50% 6%, rgba(214, 67, 52, 0.24) 0%, transparent 48%),
-        radial-gradient(circle at 86% 32%, rgba(226, 77, 59, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 55% 100%, rgba(185, 52, 38, 0.1) 0%, transparent 52%),
-        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+        radial-gradient(circle at 50% 6%, rgba(200, 75, 40, 0.2) 0%, transparent 46%),
+        radial-gradient(circle at 82% 35%, rgba(30, 158, 154, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 55% 100%, rgba(124, 92, 255, 0.08) 0%, transparent 52%),
+        linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
     }
-    /* Top-Center Semi-Circular Dome on Narrow / Split-Screen Desktop & Mobile */
     .orbital-corner {
       position: fixed;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(var(--dial-radius) * 2 + 120px);
-      height: calc(var(--dial-radius) + 74px);
+      width: calc(var(--dial-radius) * 2 + 110px);
+      height: calc(var(--dial-radius) + 68px);
       z-index: 35;
-      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .orbital-hub {
       top: 0;
@@ -836,16 +864,15 @@
       width: calc(var(--dial-radius) * 2);
       height: var(--dial-radius);
       background:
-        radial-gradient(circle at 50% 18%, rgba(255, 118, 96, 0.28) 0%, transparent 56%),
-        linear-gradient(180deg, #e24d3b 0%, #d64334 58%, #b33124 100%);
+        radial-gradient(circle at 50% 18%, rgba(229, 90, 50, 0.24) 0%, transparent 56%),
+        linear-gradient(180deg, #cf4f2b 0%, #c84b28 58%, #9b371c 100%);
       border-radius: 0 0 calc(var(--dial-radius) * 2) calc(var(--dial-radius) * 2);
       border-right: 0;
-      border-bottom: 2px solid rgba(255, 180, 168, 0.28);
+      border-bottom: 2px solid rgba(255, 210, 194, 0.24);
       box-shadow:
-        0 20px 52px rgba(214, 67, 52, 0.34),
-        inset 0 -4px 20px rgba(45, 8, 5, 0.32),
-        inset 0 1px 0 rgba(255, 215, 208, 0.34);
-      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.38s ease;
+        0 18px 46px rgba(200, 75, 40, 0.28),
+        inset 0 -4px 18px rgba(32, 10, 5, 0.32),
+        inset 0 1px 0 rgba(255, 224, 214, 0.26);
     }
     .orbital-hub::before {
       top: -82%;
@@ -860,72 +887,59 @@
       height: 152%;
     }
     .hub-brand-stack {
-      top: 10px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
       align-items: center;
       text-align: center;
       gap: 4px;
-      max-width: 84%;
-      transition: opacity 0.25s ease, transform 0.3s ease;
+      max-width: 88%;
     }
     .brand-logo {
-      height: 26px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      border-radius: 0;
-      filter: brightness(0) invert(1) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+      height: 24px;
     }
     .sponsor-pill {
-      padding: 2px 9px;
+      padding: 2px 7px;
+      border-radius: 8px;
     }
     .sponsor-logo {
-      max-height: 13px;
-      max-width: 102px;
+      max-height: 18px;
+      max-width: 112px;
+      border-radius: 6px;
+    }
+    .dial-guide-copy {
+      align-items: center;
+      max-width: none;
     }
     .dial-hint {
-      font-size: 8px;
-      padding: 2px 8px;
+      font-size: 11px;
+      padding: 3px 10px;
+    }
+    .dial-legend {
+      display: none;
     }
     .orb-node {
-      width: 78px;
-      height: 78px;
-      margin-left: -39px;
-      margin-top: -39px;
-      border-width: 2px;
-      box-shadow:
-        0 12px 26px rgba(0, 0, 0, 0.72),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-    .orb-node.is-focal {
-      border-color: #ff9c8e;
-      box-shadow:
-        0 16px 34px rgba(0, 0, 0, 0.85),
-        0 0 24px rgba(214, 67, 52, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      width: 74px;
+      height: 74px;
+      margin-left: -37px;
+      margin-top: -37px;
     }
     .orb-node-tag {
-      bottom: 6px;
-      font-size: 7px;
-      padding: 1px 6px;
+      bottom: 5px;
+      font-size: 9px;
+      padding: 1px 7px;
     }
-    /* Retracted Top Pill State (automatically activates when playing) */
     .orbital-corner.is-retracted {
-      --dial-radius: 86px;
+      --dial-radius: 76px;
       width: 210px;
-      height: 62px;
+      height: 58px;
     }
     .orbital-corner.is-retracted .orbital-hub {
       width: 176px;
-      height: 48px;
-      border-radius: 0 0 28px 28px;
+      height: 46px;
+      border-radius: 0 0 26px 26px;
     }
-    .orbital-corner.is-retracted .hub-brand-stack {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-50%) scale(0.85);
-    }
+    .orbital-corner.is-retracted .hub-brand-stack,
     .orbital-corner.is-retracted .orbital-ring {
       opacity: 0;
       pointer-events: none;
@@ -936,16 +950,16 @@
     .mobile-dial-toggle {
       display: none;
       position: absolute;
-      top: 8px;
+      top: 6px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 15;
-      background: rgba(14, 14, 18, 0.88);
+      background: #141418;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid var(--border-bright);
       border-radius: 999px;
+      min-height: 36px;
       padding: 6px 14px;
-      font-family: "Space Grotesk", sans-serif;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -959,83 +973,73 @@
     .orbital-corner.is-retracted .mobile-dial-toggle {
       display: inline-flex;
     }
-    .shell {
-      padding: 218px 24px 112px;
-      align-items: center;
-      justify-content: flex-start;
-      transition: padding-top 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
     .shell,
     body.dial-open .shell {
-      padding-top: 218px;
+      padding: 232px 20px 108px;
+      align-items: center;
+      justify-content: flex-start;
     }
     main {
-      max-width: 660px;
+      max-width: 640px;
     }
     .feature-inner {
-      padding: 20px 22px;
-      gap: 18px;
+      padding: 20px;
+      gap: 16px;
     }
     .feature-content {
-      grid-template-columns: 116px 1fr;
+      grid-template-columns: 112px 1fr;
       gap: 18px;
     }
     .playerbar {
       left: 50%;
-      right: auto;
       bottom: 14px;
-      width: min(660px, calc(100vw - 36px));
+      width: min(640px, calc(100vw - 32px));
       transform: translateX(-50%);
     }
   }
+
   @media (max-width: 560px) {
     :root {
-      --dial-radius: 132px;
+      --dial-radius: 144px;
     }
     .orbital-corner {
-      width: calc(var(--dial-radius) * 2 + 104px);
-      height: calc(var(--dial-radius) + 70px);
-    }
-    .brand-logo {
-      height: 23px;
-    }
-    .sponsor-logo {
-      max-height: 12px;
-      max-width: 92px;
+      width: calc(var(--dial-radius) * 2 + 114px);
+      height: calc(var(--dial-radius) + 72px);
     }
     .orb-node {
-      width: 72px;
-      height: 72px;
-      margin-left: -36px;
-      margin-top: -36px;
-    }
-    .shell {
-      padding-top: 204px;
+      width: 68px;
+      height: 68px;
+      margin-left: -34px;
+      margin-top: -34px;
     }
     .shell,
     body.dial-open .shell {
-      padding-top: 204px;
+      padding: 218px 14px 104px;
     }
     .feature-inner {
-      padding: 18px;
-      gap: 16px;
+      padding: 16px;
+      gap: 14px;
     }
     .feature-content {
       grid-template-columns: 92px 1fr;
       gap: 14px;
     }
-    .cover-wrap {
-      border-radius: 16px;
-    }
     .feature-copy h2 {
-      font-size: 21px;
+      font-size: 24px;
     }
     .controls {
       margin-top: 14px;
+      gap: 8px;
     }
     .primary {
-      padding: 11px 20px;
+      padding: 11px 18px;
+      min-height: 44px;
       font-size: 13px;
+    }
+    .dial-step-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 11px;
     }
     .playerbar {
       left: 12px;
@@ -1066,20 +1070,26 @@
 </head>
 <body>
 
-<!-- Top-Left Quarter-Circle Orbital Dial -->
-<aside class="orbital-corner is-retracted" id="orbital-corner" aria-label="Station orbital wheel">
+<!-- Balanced Station Selector Hub -->
+<aside class="orbital-corner is-retracted" id="orbital-corner" aria-label="Station selector wheel">
   <div class="orbital-hub" id="orbital-hub">
     <button class="mobile-dial-toggle" id="mobile-dial-toggle" type="button" aria-expanded="false">
       <span>◎ Stations</span>
     </button>
     <div class="hub-brand-stack">
-      <a class="brand-link" href="#">
+      <a class="brand-link" href="#" title="BEAT Player Home">
         <img class="brand-logo" src="https://i.ibb.co/TBf0XtWG/2010s-1.png" alt="BEAT Player logo">
       </a>
       <div class="sponsor-pill">
-        <img class="sponsor-logo" src="https://i.ibb.co/Kz2WM6kL/Untitled-design.png" alt="Sponsored by">
+        <img class="sponsor-logo" src="https://i.ibb.co/Kz2WM6kL/Untitled-design.png" alt="Sponsor logo">
       </div>
-      <span class="dial-hint">↻ Tap or drag dial</span>
+      <div class="dial-guide-copy">
+        <span class="dial-hint">Click, drag or scroll stations</span>
+        <div class="dial-legend" aria-label="Station streams">
+          <span class="legend-chip"><span class="legend-dot live"></span>Live Stream</span>
+          <span class="legend-chip"><span class="legend-dot channel"></span>BEAT Channel</span>
+        </div>
+      </div>
     </div>
   </div>
   <div class="orbital-ring" id="orbital-ring"></div>
@@ -1092,6 +1102,7 @@
       <article class="feature">
         <div class="feature-inner">
           <div class="feature-top">
+            <span class="select-prompt" id="select-prompt">Select a station to listen</span>
             <span class="live-pill" id="hero-live"><i></i> Live</span>
           </div>
           <div class="feature-content">
@@ -1100,12 +1111,9 @@
             </div>
             <div class="feature-copy">
               <h2 id="hero-title">BEAT North Wales</h2>
+              <p class="station-subline" id="station-subline">Live Radio • Ready to play</p>
               <div class="controls">
-                <button class="primary" id="hero-play">▶ <span>Listen live</span></button>
-                <div class="dial-step-btns">
-                  <button class="dial-step-btn" id="dial-prev" title="Previous station on dial" aria-label="Previous station">↺</button>
-                  <button class="dial-step-btn" id="dial-next" title="Next station on dial" aria-label="Next station">↻</button>
-                </div>
+                <button class="primary" id="hero-play" type="button">▶ <span>Listen live</span></button>
               </div>
             </div>
           </div>
@@ -1129,7 +1137,7 @@
         <span class="mc-popup-spinner"></span>
         <span id="mc-popup-status-badge">Tuning In</span>
       </span>
-      <button type="button" class="mc-popup-close" id="mc-popup-close" title="Hide" aria-label="Hide">✕</button>
+      <button type="button" class="mc-popup-close" id="mc-popup-close" title="Hide popup" aria-label="Hide popup">✕</button>
     </div>
     <div class="mc-popup-title" id="mc-popup-title">BEAT Station</div>
     <div class="mc-popup-hint" id="mc-popup-hint">Tap play below if audio doesn't auto-start</div>
@@ -1137,23 +1145,23 @@
   </div>
 </div>
 
-<!-- Floating Dock Player Bar -->
-<div class="playerbar">
+<!-- Consolidated Floating Dock Player Bar -->
+<div class="playerbar" role="region" aria-label="Playback bar">
   <div class="playerbar-inner">
     <div class="mini-track">
       <img id="mini-cover" src="https://brstatic.broadcast.radio/api/image/e3effe26-1fc3-4077-968f-0e9fe106670d.png?g=center&w=200&h=200&c=true" alt="">
       <div style="min-width:0">
         <b id="mini-title">BEAT North Wales</b>
-        <small id="mini-sub">Live radio</small>
+        <small id="mini-sub">Live Radio • Ready</small>
       </div>
     </div>
     <div class="mini-controls">
-      <button class="play-round" id="mini-play">▶</button>
-      <button id="mini-next" title="Next station">⏭</button>
+      <button class="play-round" id="mini-play" type="button" title="Play or pause current station" aria-label="Play or pause">▶</button>
+      <button id="mini-next" type="button" title="Switch to next station" aria-label="Next station">⏭</button>
     </div>
     <div class="volume">
-      <span>Volume</span>
-      <input id="volume" type="range" min="0" max="1" step=".01" value=".8">
+      <label for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Master volume">
       <span id="volume-label">80%</span>
     </div>
   </div>
@@ -1243,9 +1251,334 @@
     return isCompactDomeViewport() ? 90 : 0;
   }
 
-  // Focal angle is 0° (middle-right) on desktop semi-circle, and 90° (bottom-center) on mobile top dome
-  function getFocalAngleDeg() {
-    return isMobileViewport() ? 90 : 0;
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg) {
+    const el = $("toast");
+    if (!el || !msg) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function normalize(item, category = "dance") {
+    const pictures = item?.pictures || {};
+    const pic = pictures.extra_large || pictures.large || pictures.medium || pictures.thumbnail || ART;
+    const rawName = String(item?.name || "").trim();
+    const cleanName = rawName || (category === "anthems" ? "BEAT Anthems" : "BEAT Dance");
+    return {
+      key: String(item.key),
+      name: cleanName,
+      picture: pic,
+      category,
+      owner: item?.user?.name || "BEAT Radio Network"
+    };
+  }
+
+  function buildDialStations() {
+    const list = [
+      {
+        id: "live",
+        name: "BEAT North Wales",
+        shortLabel: "BEAT",
+        picture: ART,
+        type: "live",
+        show: null
+      }
+    ];
+    const sourceShows = Array.isArray(shows) && shows.length ? shows : fallback;
+    sourceShows.forEach((show, i) => {
+      if (!show || !show.key) return;
+      const isAnthems = show.category === "anthems" || /anthem/i.test(show.name || "");
+      list.push({
+        id: show.key,
+        name: show.name || (isAnthems ? "BEAT Anthems" : "BEAT Dance"),
+        shortLabel: isAnthems ? "ANTHEMS" : `DANCE ${i + 1}`,
+        picture: show.picture || ART,
+        type: "mix",
+        show
+      });
+    });
+    return list;
+  }
+
+  function setActiveStream(id) {
+    const ring = $("orbital-ring");
+    if (!ring) return;
+    ring.querySelectorAll(".orb-node").forEach(btn => {
+      const idx = Number(btn.dataset.dialIdx);
+      const st = dialStations[idx];
+      btn.classList.toggle("is-active-stream", Boolean(st && st.id === id));
+    });
+  }
+
+  function setMobileDialExpanded(expanded) {
+    const corner = $("orbital-corner");
+    const toggle = $("mobile-dial-toggle");
+    if (!corner) return;
+    const shouldExpand = !isMobileViewport() ? true : Boolean(expanded);
+    corner.classList.toggle("is-retracted", !shouldExpand);
+    document.body.classList.toggle("dial-open", isMobileViewport() && shouldExpand);
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", shouldExpand ? "true" : "false");
+    }
+  }
+
+  function snapDialToIndex(index) {
+    const total = dialStations.length;
+    if (!total) return;
+    const normIdx = ((index % total) + total) % total;
+    activeDialIndex = normIdx;
+    const focalDeg = getFocalAngleDeg();
+    targetDialAngle = focalDeg - normIdx * STEP_ANGLE_DEG;
+    const ring = $("orbital-ring");
+    if (ring) {
+      ring.querySelectorAll(".orb-node").forEach((btn, idx) => {
+        btn.classList.toggle("is-focal", idx === normIdx);
+      });
+    }
+  }
+
+  function activateDialStation(index, shouldPlay = true) {
+    const total = dialStations.length;
+    if (!total) return;
+    const normIdx = ((index % total) + total) % total;
+    snapDialToIndex(normIdx);
+    const station = dialStations[normIdx];
+    if (!station) return;
+
+    if (station.type === "live") {
+      if (mode !== "live" || !playing) {
+        playLive(shouldPlay);
+      }
+      showToast(station.name);
+    } else if (station.show) {
+      if (mode !== "mix" || activeShow?.key !== station.show.key || !playing) {
+        loadMix(station.show, shouldPlay);
+      }
+      showToast(station.name);
+    }
+  }
+
+  function stepDial(delta) {
+    const total = dialStations.length;
+    if (!total) return;
+    const nextIdx = (((activeDialIndex + delta) % total) + total) % total;
+    activateDialStation(nextIdx, true);
+  }
+
+  function getContinuousSeekSeconds(durationSeconds) {
+    const dur = Number(durationSeconds);
+    if (!Number.isFinite(dur) || dur <= 0) return 0;
+    const elapsedSec = Math.max(0, (Date.now() - BROADCAST_EPOCH_MS) / 1000);
+    return elapsedSec % dur;
+  }
+
+  function handleContinuousLoopSeekAndPlay(widget, showKey, token) {
+    if (!widget || token !== mixcloudLoadToken) return;
+    const startPlay = () => {
+      if (token !== mixcloudLoadToken || !widget) return;
+      try {
+        if (typeof widget.setVolume === "function") {
+          widget.setVolume(volume).catch(() => {});
+        }
+      } catch (e) {}
+      try {
+        if (typeof widget.play === "function") {
+          widget.play().catch(() => {});
+        }
+      } catch (e) {}
+      if (isIOSDevice()) {
+        setTimeout(() => {
+          if (token !== mixcloudLoadToken || !widget) return;
+          try {
+            if (typeof widget.play === "function") {
+              widget.play().catch(() => {});
+            }
+          } catch (e) {}
+        }, 280);
+      }
+    };
+
+    const applySeekThenPlay = (dur) => {
+      const seekSec = getContinuousSeekSeconds(dur);
+      if (seekSec > 0 && typeof widget.seek === "function") {
+        let settled = false;
+        const finishOnce = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(seekGuard);
+          startPlay();
+        };
+        const seekGuard = setTimeout(finishOnce, 1200);
+        try {
+          const seekRes = widget.seek(seekSec);
+          if (seekRes && typeof seekRes.then === "function") {
+            seekRes.then(finishOnce, finishOnce);
+          } else {
+            finishOnce();
+          }
+        } catch (e) {
+          finishOnce();
+        }
+      } else {
+        startPlay();
+      }
+    };
+
+    if (typeof widget.getDuration === "function") {
+      widget.getDuration().then(dur => {
+        if (token !== mixcloudLoadToken) return;
+        applySeekThenPlay(dur);
+      }, () => {
+        if (token !== mixcloudLoadToken) return;
+        startPlay();
+      });
+    } else {
+      startPlay();
+    }
+  }
+
+  function checkMixcloudPlayingState() {
+    if (mode !== "mix" || !mixcloudWidget || typeof mixcloudWidget.isPlaying !== "function") return;
+    try {
+      mixcloudWidget.isPlaying().then(isNow => {
+        if (mode === "mix" && isNow) {
+          setPlaybackVisuals(true, false, "Live Radio • Playing now");
+        }
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function mountFreshMixcloudIframe(showKey, autoplay, token) {
+    const shell = $("mc-iframe-shell");
+    if (!shell) return;
+
+    clearInterval(mixcloudSyncInterval);
+    mixcloudSyncInterval = null;
+    lastMixcloudPosition = -1;
+    mixcloudReady = false;
+    mixcloudWidget = null;
+
+    const cleanKey = String(showKey || "").startsWith("/")
+      ? String(showKey)
+      : "/" + String(showKey || "");
+    const encodedFeed = encodeURIComponent(cleanKey);
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&autoplay=${autoplay ? 1 : 0}&feed=${encodedFeed}`;
+    iframe.allow = "autoplay; encrypted-media; fullscreen; microphone";
+    iframe.title = "BEAT Station Player";
+
+    shell.innerHTML = "";
+    shell.appendChild(iframe);
+
+    const initApiWidget = () => {
+      if (token !== mixcloudLoadToken) return;
+      if (!window.Mixcloud || typeof window.Mixcloud.PlayerWidget !== "function") return;
+      try {
+        const widget = window.Mixcloud.PlayerWidget(iframe);
+        mixcloudWidget = widget;
+        if (widget && widget.events && typeof widget.events.ready?.on === "function") {
+          widget.events.ready.on(() => {
+            if (token !== mixcloudLoadToken) return;
+            mixcloudReady = true;
+            if (autoplay) {
+              setTimeout(() => {
+                if (token === mixcloudLoadToken) {
+                  handleContinuousLoopSeekAndPlay(widget, cleanKey, token);
+                }
+              }, STATION_START_DELAY_MS);
+            }
+          });
+        }
+        if (widget && widget.events && typeof widget.events.play?.on === "function") {
+          widget.events.play.on(() => {
+            if (token !== mixcloudLoadToken || mode !== "mix") return;
+            setPlaybackVisuals(true, false, "Live Radio • Playing now");
+          });
+        }
+        if (widget && widget.events && typeof widget.events.pause?.on === "function") {
+          widget.events.pause.on(() => {
+            if (token !== mixcloudLoadToken || mode !== "mix") return;
+            if (!buffering) {
+              setPlaybackVisuals(false, false, "Paused");
+            }
+          });
+        }
+        if (widget && widget.events && typeof widget.events.ended?.on === "function") {
+          widget.events.ended.on(() => {
+            if (token !== mixcloudLoadToken || mode !== "mix") return;
+            stepDial(1);
+          });
+        }
+      } catch (err) {
+        console.warn("Mixcloud widget init warning:", err);
+      }
+    };
+
+    initApiWidget();
+
+    mixcloudSyncInterval = setInterval(() => {
+      if (token !== mixcloudLoadToken || mode !== "mix") return;
+      if (mixcloudWidget && typeof mixcloudWidget.getPosition === "function") {
+        Promise.all([
+          mixcloudWidget.getPosition().catch(() => null),
+          typeof mixcloudWidget.getDuration === "function"
+            ? mixcloudWidget.getDuration().catch(() => null)
+            : Promise.resolve(null)
+        ]).then(([pos, dur]) => {
+          if (token !== mixcloudLoadToken || mode !== "mix") return;
+          const numericPos = Number(pos);
+          const numericDur = Number(dur);
+          if (Number.isFinite(numericPos) && numericPos >= 0) {
+            if (lastMixcloudPosition >= 0 && Math.abs(numericPos - lastMixcloudPosition) > 0.05 && !playing) {
+              setPlaybackVisuals(true, false, "Live Radio • Playing now");
+            }
+            if (
+              Number.isFinite(numericDur) &&
+              numericDur > 5 &&
+              numericPos >= numericDur - 0.75 &&
+              lastMixcloudPosition < numericDur - 0.75
+            ) {
+              lastMixcloudPosition = numericPos;
+              stepDial(1);
+              return;
+            }
+            lastMixcloudPosition = numericPos;
+          }
+        });
+      }
+      checkMixcloudPlayingState();
+    }, 900);
+  }
+
+  function handleMixcloudPostMessage(event) {
+    if (!event || typeof event.data !== "string") return;
+    if (event.origin && !/mixcloud\.com/i.test(event.origin)) return;
+    try {
+      const payload = JSON.parse(event.data);
+      const evtName = String(payload?.event || payload?.type || "").toLowerCase();
+      if (mode !== "mix") return;
+      if (evtName.includes("ended") || evtName.includes("finish") || evtName.includes("complete")) {
+        stepDial(1);
+      } else if (evtName.includes("play") && !evtName.includes("pause")) {
+        setPlaybackVisuals(true, false, "Live Radio • Playing now");
+      } else if (evtName.includes("pause")) {
+        if (!buffering) {
+          setPlaybackVisuals(false, false, "Paused");
+        }
+      }
+    } catch (_) {
+      // Ignore non-JSON postMessage frames
+    }
   }
 
   function showMixcloudPopup(showName = "BEAT Station", statusLabel = "Tuning In", hintText = "Starting stream…") {
@@ -1304,6 +1637,11 @@
     const eq = $("eq");
     const heroPlay = $("hero-play");
     const miniPlay = $("mini-play");
+    const subline = $("station-subline");
+    const miniSub = $("mini-sub");
+    const prompt = $("select-prompt");
+
+    if (eq) eq.classList.toggle("paused", !isNowPlaying || isNowBuffering);
 
     if (heroPlay) {
       if (isNowBuffering) {
@@ -1311,12 +1649,28 @@
       } else if (isNowPlaying) {
         heroPlay.innerHTML = `Ⅱ <span>Pause</span>`;
       } else {
-        heroPlay.innerHTML = `▶ <span>Listen live</span>`;
+        heroPlay.innerHTML = `▶ <span>${mode === "live" ? "Listen live" : "Play station"}</span>`;
       }
     }
 
     if (miniPlay) {
       miniPlay.textContent = isNowBuffering ? "⏳" : (isNowPlaying ? "Ⅱ" : "▶");
+    }
+
+    const activeStatusText = customStatus || (
+      isNowBuffering
+        ? "Connecting audio stream…"
+        : (isNowPlaying
+            ? "Live Radio • Playing now"
+            : "Live Radio • Paused")
+    );
+
+    if (subline) subline.textContent = activeStatusText;
+    if (miniSub) miniSub.textContent = activeStatusText;
+    if (prompt) {
+      prompt.textContent = isNowPlaying
+        ? `Live on ${activeShow?.name || "BEAT North Wales"}`
+        : "Select a station to listen";
     }
 
     // Automatically close the Mixcloud corner popup quickly once playback is confirmed active!
@@ -1331,351 +1685,7 @@
     }
 
     renderStreamsList();
-  }
-
-  // =========================================================
-  // MIXCLOUD ENGINE (Reliable Mobile & Desktop Playback)
-  // =========================================================
-  function checkMixcloudPlayingState() {
-    if (!mixcloudWidget || mode !== "mix") return;
-    try {
-      if (typeof mixcloudWidget.getPosition === "function") {
-        mixcloudWidget.getPosition().then(pos => {
-          if (mode !== "mix") return;
-          if (typeof pos === "number" && pos > 0 && pos !== lastMixcloudPosition) {
-            lastMixcloudPosition = pos;
-            if (!playing || buffering) {
-              setPlaybackVisuals(true, false);
-            }
-          }
-        }).catch(() => {});
-      }
-      if (typeof mixcloudWidget.getIsPaused === "function") {
-        mixcloudWidget.getIsPaused().then(paused => {
-          if (mode !== "mix") return;
-          if (!paused && (!playing || buffering)) {
-            setPlaybackVisuals(true, false);
-          } else if (paused && playing && !buffering) {
-            setPlaybackVisuals(false, false, "Paused");
-          }
-        }).catch(() => {});
-      }
-    } catch (e) {}
-  }
-
-  // Calculates exact elapsed seconds in a continuous loop anchored to Fri 11 Dec 2026 00:00:00 UTC
-  function getContinuousLoopSeekSecond(durationSeconds, fallbackDurationSeconds = 0) {
-    const effectiveDuration = (typeof durationSeconds === "number" && durationSeconds > 0)
-      ? durationSeconds
-      : (typeof fallbackDurationSeconds === "number" && fallbackDurationSeconds > 0 ? fallbackDurationSeconds : 0);
-
-    if (effectiveDuration <= 0) return 0;
-
-    const elapsedSeconds = Math.floor((Date.now() - BROADCAST_EPOCH_MS) / 1000);
-    const wrappedPosition = ((elapsedSeconds % effectiveDuration) + effectiveDuration) % effectiveDuration;
-    return Math.floor(wrappedPosition);
-  }
-
-  // Seeks directly into the continuous broadcast position whenever tuning into a station
-  function handleContinuousLoopSeekAndPlay(widgetInstance, showKey, token) {
-    if (!widgetInstance || token !== mixcloudLoadToken) return;
-
-    const triggerPlay = async () => {
-      try {
-        if (typeof widgetInstance.setVolume === "function") {
-          // iOS Safari often allows autoplay more reliably when starting unmuted after user gesture,
-          // or briefly nudging play/pause/play if Mixcloud's iframe is still initializing.
-          await Promise.resolve(widgetInstance.setVolume(volume)).catch(() => {});
-        }
-        await Promise.resolve(widgetInstance.play());
-      } catch (e) {}
-
-      if (isIOSDevice() && token === mixcloudLoadToken) {
-        // Nudge playback once after a short settle so iOS WebKit unlocks the widget audio context
-        setTimeout(async () => {
-          if (token !== mixcloudLoadToken || mode !== "mix" || playing) return;
-          try {
-            await Promise.resolve(widgetInstance.play());
-          } catch (e) {}
-        }, 350);
-      }
-    };
-
-    triggerPlay();
-
-    setTimeout(() => {
-      if (token !== mixcloudLoadToken || mode !== "mix") return;
-      try {
-        widgetInstance.getDuration().then(duration => {
-          if (token !== mixcloudLoadToken || mode !== "mix") return;
-          const totalDuration = (typeof duration === "number" && duration > 0) ? duration : 0;
-          if (totalDuration > 0 && activeShow?.key === showKey && !activeShow.duration) {
-            activeShow.duration = totalDuration;
-          }
-          const fallbackDuration = activeShow?.key === showKey ? (Number(activeShow?.duration) || 0) : 0;
-          const targetSecond = getContinuousLoopSeekSecond(totalDuration, fallbackDuration);
-
-          if (targetSecond > 2) {
-            try { widgetInstance.seek(targetSecond); } catch (e) {}
-          }
-          Promise.resolve(widgetInstance.play()).catch(() => {});
-        }).catch(() => {
-          const fallbackDuration = activeShow?.key === showKey ? (Number(activeShow?.duration) || 0) : 0;
-          const targetSecond = getContinuousLoopSeekSecond(0, fallbackDuration);
-          if (targetSecond > 2) {
-            try { widgetInstance.seek(targetSecond); } catch (e) {}
-          }
-          Promise.resolve(widgetInstance.play()).catch(() => {});
-        });
-      } catch (e) {
-        try { widgetInstance.play(); } catch (err) {}
-      }
-    }, STATION_START_DELAY_MS);
-  }
-
-  function handleMixcloudPostMessage(event) {
-    if (!event || !event.origin || !event.origin.includes("mixcloud.com")) return;
-    let msg = event.data;
-    if (typeof msg === "string") {
-      try { msg = JSON.parse(msg); } catch (e) { return; }
-    }
-    if (!msg || typeof msg !== "object") return;
-
-    const eventName = msg.type || msg.event || (msg.data && (msg.data.type || msg.data.event));
-    if (eventName === "ready") {
-      mixcloudReady = true;
-    }
-    if (mode !== "mix") return;
-
-    if (eventName === "play" || eventName === "progress") {
-      if (!playing || buffering) setPlaybackVisuals(true, false);
-    } else if (eventName === "pause" || eventName === "ended") {
-      if (playing || buffering) setPlaybackVisuals(false, false, "Paused");
-    } else if (eventName === "buffering") {
-      if (!buffering) setPlaybackVisuals(false, true);
-    }
-  }
-
-  function mountFreshMixcloudIframe(showKey, autoplay = true, token = mixcloudLoadToken) {
-    const shell = $("mc-iframe-shell");
-    if (!shell) return;
-
-    mixcloudReady = false;
-    mixcloudWidget = null;
-    lastMixcloudPosition = -1;
-
-    if (mixcloudSyncInterval) clearInterval(mixcloudSyncInterval);
-    mixcloudSyncInterval = setInterval(checkMixcloudPlayingState, 600);
-
-    const encodedFeed = encodeURIComponent(showKey);
-    const src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=1&autoplay=${autoplay ? "1" : "0"}&feed=${encodedFeed}`;
-
-    shell.innerHTML = `
-      <iframe
-        id="mixcloud-iframe"
-        title="Mixcloud Station Player"
-        width="100%"
-        height="60"
-        frameborder="0"
-        allow="encrypted-media; fullscreen; autoplay; microphone; idle-detection; speaker-selection; web-share;"
-        src="${src}">
-      </iframe>
-    `;
-
-    const iframe = $("mixcloud-iframe");
-    if (!iframe) return;
-
-    let apiInitialized = false;
-    const initApi = () => {
-      if (apiInitialized || token !== mixcloudLoadToken || !window.Mixcloud) return;
-      apiInitialized = true;
-      try {
-        const instance = Mixcloud.PlayerWidget(iframe);
-        instance.ready.then(() => {
-          if (token !== mixcloudLoadToken) return;
-          mixcloudWidget = instance;
-          mixcloudReady = true;
-
-          if (typeof instance.setVolume === "function") {
-            instance.setVolume(volume).catch(() => {});
-          }
-
-          instance.events.play.on(() => {
-            if (token === mixcloudLoadToken && mode === "mix") {
-              setPlaybackVisuals(true, false);
-            }
-          });
-          instance.events.pause.on(() => {
-            if (token === mixcloudLoadToken && mode === "mix") {
-              setPlaybackVisuals(false, false, "Paused");
-            }
-          });
-          instance.events.ended.on(() => {
-            if (token === mixcloudLoadToken && mode === "mix") {
-              setPlaybackVisuals(false, false, "Stream ended");
-            }
-          });
-          if (instance.events.progress) {
-            instance.events.progress.on(() => {
-              if (token === mixcloudLoadToken && mode === "mix" && (!playing || buffering)) {
-                setPlaybackVisuals(true, false);
-              }
-            });
-          }
-
-          if (autoplay && mode === "mix") {
-            handleContinuousLoopSeekAndPlay(instance, showKey, token);
-          } else {
-            checkMixcloudPlayingState();
-          }
-        }).catch(err => {
-          console.warn("Mixcloud widget init warning:", err);
-        });
-      } catch (e) {
-        console.warn("Mixcloud widget setup warning:", e);
-      }
-    };
-
-    iframe.addEventListener("load", initApi, { once: true });
-    // Fallback timer in case iOS Safari fires iframe load slightly differently
-    setTimeout(initApi, 600);
-  }
-
-  function setMobileDialExpanded(expanded) {
-    const corner = $("orbital-corner");
-    const toggle = $("mobile-dial-toggle");
-    if (!corner) return;
-    if (!isMobileViewport()) {
-      corner.classList.remove("is-retracted");
-      document.body.classList.remove("dial-open");
-      if (toggle) toggle.setAttribute("aria-expanded", "true");
-      return;
-    }
-    const shouldExpand = isCompactDomeViewport() ? true : Boolean(expanded);
-    corner.classList.toggle("is-retracted", !shouldExpand);
-    document.body.classList.toggle("dial-open", shouldExpand);
-    if (toggle) toggle.setAttribute("aria-expanded", String(shouldExpand));
-  }
-
-  function escapeHtml(s = "") {
-    return String(s).replace(/[&<>"']/g, c => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-  }
-
-  function notify(msg) {
-    const el = $("toast");
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-  }
-
-  // =========================================================
-  // ORBITAL DIAL & STATION LIST
-  // =========================================================
-  function normalize(item, category) {
-    return {
-      key: item.key || item.url || "",
-      name: item.name || item.title || "Untitled station",
-      picture: item.pictures?.large || item.pictures?.medium || item.picture || ART,
-      category,
-      owner: item.user?.name || item.owner?.name || "BEAT",
-      url: item.url || "",
-      duration: item.audio_length || 0
-    };
-  }
-
-  function getShortDialLabel(name = "") {
-    const clean = String(name).trim();
-    if (/north\s*wales/i.test(clean)) return "HITS";
-    const stripped = clean.replace(/^BEAT\s+/i, "").replace(/\s+(Show|Radio|Digital|FM)$/i, "").trim();
-    return (stripped || clean).toUpperCase();
-  }
-
-  function buildDialStations() {
-    const base = [
-      {
-        id: "live",
-        type: "live",
-        name: "BEAT North Wales",
-        shortLabel: "HITS",
-        picture: ART,
-        show: null
-      },
-      ...shows.map(s => ({
-        id: s.key,
-        type: "mix",
-        name: s.name,
-        shortLabel: getShortDialLabel(s.name),
-        picture: s.picture,
-        show: s
-      }))
-    ];
-
-    const filled = [...base];
-    let cloneIdx = 0;
-    while (filled.length < 6 && base.length > 0) {
-      const src = base[cloneIdx % base.length];
-      filled.push({
-        ...src,
-        uid: `${src.id}__slot_${filled.length}`
-      });
-      cloneIdx++;
-    }
-    return filled.map((item, i) => ({ ...item, uid: item.uid || `${item.id}_${i}` }));
-  }
-
-  function snapDialToIndex(idx) {
-    const total = dialStations.length;
-    if (!total) return;
-    const focalDeg = getFocalAngleDeg();
-    const desired = focalDeg - idx * STEP_ANGLE_DEG;
-    const cycleSpan = total * STEP_ANGLE_DEG;
-    let delta = (desired - targetDialAngle) % cycleSpan;
-    if (delta > cycleSpan / 2) delta -= cycleSpan;
-    if (delta < -cycleSpan / 2) delta += cycleSpan;
-    targetDialAngle += delta;
-  }
-
-  function setActiveStream(key) {
-    const idx = dialStations.findIndex(st => st.id === key);
-    if (idx !== -1) {
-      activeDialIndex = idx;
-      snapDialToIndex(idx);
-    }
-  }
-
-  function activateDialStation(idx, autoplay = true) {
-    const total = dialStations.length;
-    if (!total) return;
-    const normIdx = ((idx % total) + total) % total;
-    activeDialIndex = normIdx;
-    snapDialToIndex(normIdx);
-    const station = dialStations[normIdx];
-    if (!station) return;
-
-    if (station.type === "live") {
-      if (mode !== "live" || (!playing && autoplay)) {
-        playLive(autoplay);
-      }
-    } else if (station.show) {
-      if (mode !== "mix" || activeShow?.key !== station.show.key || (!playing && autoplay)) {
-        loadMix(station.show, autoplay);
-      }
-    }
-
-    if (isMobileViewport() && autoplay) {
-      setMobileDialExpanded(false);
-    }
-  }
-
-  function stepDial(direction) {
-    const total = dialStations.length;
-    if (!total) return;
-    const nextIdx = (activeDialIndex + direction + total) % total;
-    activateDialStation(nextIdx, true);
+    return;
   }
 
   function renderStreamsList() {
@@ -1694,10 +1704,9 @@
     ring.innerHTML = dialStations.map((st, idx) => {
       const isFocal = idx === activeDialIndex;
       return `
-        <button type="button" class="orb-node ${isFocal ? "is-focal" : ""}" data-dial-idx="${idx}" aria-label="Tune to ${escapeHtml(st.name)}">
+        <button type="button" class="orb-node ${isFocal ? "is-focal" : ""}" data-dial-idx="${idx}" data-station-type="${st.type}" aria-label="${escapeHtml(st.name)} (Live Radio)">
           <img class="orb-node-bg" src="${escapeHtml(st.picture)}" alt="">
           <span class="orb-node-label">${escapeHtml(st.shortLabel)}</span>
-          <span class="orb-node-tag">${isFocal && playing ? "ON AIR" : "TUNE"}</span>
         </button>
       `;
     }).join("");
@@ -1736,7 +1745,13 @@
     const total = dialStations.length;
     const cycleSpan = total * STEP_ANGLE_DEG;
     const nodes = ring.children;
-    const nowSec = performance.now() / 1000;
+
+    // Pick the 3 closest station slots around the active focal index so only 3 loop cleanly
+    const visibleSlots = new Set([
+      (((activeDialIndex - 1) % total) + total) % total,
+      activeDialIndex,
+      (activeDialIndex + 1) % total
+    ]);
 
     for (let i = 0; i < nodes.length; i++) {
       const node = nodes[i];
@@ -1748,45 +1763,27 @@
 
       const rad = (angleDeg * Math.PI) / 180;
       const distFromFocal = Math.abs(diff);
-
-      // Show 5 icons across the arc with a larger flanking pair and a small outer void pair
-      const maxAngleSpread = STEP_ANGLE_DEG * 2.25;
-      const isWithinArc = distFromFocal <= maxAngleSpread;
-
-      // Subtle breathing/orbit animation per station slot
-      const breathPhase = nowSec * 2.1 + i * 1.15;
-      const floatRadius = Math.sin(breathPhase) * 2.6;
-      const pulseScale = 1 + Math.sin(breathPhase * 1.1) * 0.024;
+      const isVisible = visibleSlots.has(i) && distFromFocal <= STEP_ANGLE_DEG * 1.45;
 
       let scale;
-      let isVoid = false;
-      if (!isWithinArc) {
-        scale = 0.24;
-      } else if (distFromFocal < 14) {
-        scale = 1.08 * pulseScale;
-      } else if (distFromFocal <= STEP_ANGLE_DEG * 1.15) {
-        // Other 2 main flanking icons made a bit larger and animated
-        scale = 0.96 * pulseScale;
-      } else if (domeMode) {
-        // Outer 2 edge icons shrink into a small void effect
-        scale = 0.34 * (1 + Math.sin(breathPhase * 0.85) * 0.03);
-        isVoid = true;
+      if (distFromFocal < 14) {
+        scale = 1.16;
       } else {
-        scale = 0.9 * pulseScale;
+        scale = 0.92;
       }
 
-      // Keep a consistent radial orbit around the semi-circle edge with subtle animated float
-      const radialOffset = radius + (isVoid ? 6 : 12) + floatRadius;
+      // Keep nodes positioned right along the expanded wheel perimeter
+      const radialOffset = radius + (domeMode ? 6 : 18);
       const x = originX + Math.cos(rad) * radialOffset;
       const y = originY + Math.sin(rad) * radialOffset;
-      const isVisible = isWithinArc;
       const isFocal = distFromFocal < 14;
       const isSatellite = false;
+      const isVoid = false;
 
       node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
-      node.style.opacity = isVisible ? (isVoid ? "0.48" : "1") : "0";
+      node.style.opacity = isVisible ? "1" : "0";
       node.style.pointerEvents = isVisible ? "auto" : "none";
-      node.style.zIndex = isFocal ? "12" : (isVoid ? "2" : String(Math.round(scale * 10)));
+      node.style.zIndex = isFocal ? "12" : "8";
       node.classList.toggle("is-focal", isFocal);
       node.classList.toggle("is-satellite", isSatellite);
       node.classList.toggle("is-void", isVoid);
@@ -1998,9 +1995,10 @@
     $("mini-cover").src = ART;
     $("hero-title").textContent = "BEAT North Wales";
     $("mini-title").textContent = "BEAT North Wales";
-    $("mini-sub").textContent = "BEAT Radio Network";
+    $("mini-sub").textContent = "Live Radio • Ready";
+    $("hero-live").classList.remove("is-show");
     $("hero-live").innerHTML = "<i></i> Live";
-    $("feature-foot-left").textContent = "BEAT Radio Network";
+    $("feature-foot-left").textContent = "BEAT Radio Network • Live Broadcast";
     $("feature-foot-right").textContent = "On Air";
 
     audio.muted = false;
@@ -2011,12 +2009,12 @@
       audio.src = LIVE_URL + "?_=" + Date.now();
       audio.load();
       audio.play().then(() => {
-        setPlaybackVisuals(true, false, "Streaming live radio");
+        setPlaybackVisuals(true, false, "Live Radio • Playing now");
       }).catch(() => {
         setPlaybackVisuals(false, false, "Tap play to start the live stream");
       });
     } else {
-      setPlaybackVisuals(false, false, "Press play to start listening");
+      setPlaybackVisuals(false, false, "Select a station to listen");
     }
   }
 
@@ -2036,18 +2034,19 @@
     $("mini-cover").src = show.picture;
     $("hero-title").textContent = show.name;
     $("mini-title").textContent = show.name;
-    $("mini-sub").textContent = "BEAT Radio Network";
+    $("mini-sub").textContent = "Live Radio • Tuning";
+    $("hero-live").classList.remove("is-show");
     $("hero-live").innerHTML = "<i></i> Live";
-    $("feature-foot-left").textContent = "BEAT Radio Network";
+    $("feature-foot-left").textContent = "BEAT Radio Network • Live Stream";
     $("feature-foot-right").textContent = "On Air";
 
-    setPlaybackVisuals(false, autoplay, autoplay ? "Tuning into station…" : "Press play to start listening");
+    setPlaybackVisuals(false, autoplay, autoplay ? "Tuning into live stream…" : "Press play to start listening");
 
     if (autoplay) {
       showMixcloudPopup(
         show.name,
         "Tuning In",
-        isIOSDevice() ? "Starting audio — tap widget play if blocked" : "Starting stream…"
+        isIOSDevice() ? "Starting live stream — tap widget play if blocked" : "Starting live stream…"
       );
     }
 
@@ -2077,8 +2076,8 @@
       setPlaybackVisuals(false, false, "Paused");
     } else {
       popupDismissedManually = false;
-      showMixcloudPopup(activeShow?.name || "BEAT Station", "Tuning In", "Starting stream…");
-      setPlaybackVisuals(false, true, "Tuning into station…");
+      showMixcloudPopup(activeShow?.name || "BEAT Station", "Tuning In", "Starting live stream…");
+      setPlaybackVisuals(false, true, "Tuning into live stream…");
 
       if (mixcloudWidget && mixcloudReady) {
         try {
@@ -2098,8 +2097,6 @@
   $("hero-play").addEventListener("click", togglePlay);
   $("mini-play").addEventListener("click", togglePlay);
   $("mini-next").addEventListener("click", () => stepDial(1));
-  $("dial-prev").addEventListener("click", () => stepDial(-1));
-  $("dial-next").addEventListener("click", () => stepDial(1));
 
   $("mc-popup-close").addEventListener("click", () => {
     popupDismissedManually = true;
